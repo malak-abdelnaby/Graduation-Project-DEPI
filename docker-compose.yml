@@ -1,0 +1,145 @@
+# Intervo: all services, started together with `docker compose up --build -d`.
+# Guide: docs/DOCKER_GUIDE.md. Settings come from the .env file next to this one
+# (copy .env.example to .env first).
+
+name: intervo
+
+services:
+  db:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: intervo
+      POSTGRES_USER: intervo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # No published port: only other containers on the internal network can reach the DB.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U intervo -d intervo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    image: intervo-backend:local
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://intervo:${POSTGRES_PASSWORD}@db:5432/intervo
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-168}
+      MODEL_VERSION: ${MODEL_VERSION:-}
+      # Platform v2 (docs/LLM_INTEGRATION_GUIDE.md, ADR-0009..0013). All optional.
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-90}
+      LLM_INTERACTIVE_TIMEOUT_SECONDS: ${LLM_INTERACTIVE_TIMEOUT_SECONDS:-25}
+      STT_PROVIDER: ${STT_PROVIDER:-faster_whisper}
+      TTS_PROVIDER: ${TTS_PROVIDER:-browser}
+      CV_KEEP_FILE: ${CV_KEEP_FILE:-false}
+      JOB_FETCH_ENABLED: ${JOB_FETCH_ENABLED:-true}
+      JOB_PROVIDERS: ${JOB_PROVIDERS:-arbeitnow,himalayas,jobicy,remoteok,greenhouse,lever,ashby,adzuna,jooble}
+      GREENHOUSE_BOARDS: ${GREENHOUSE_BOARDS:-gitlab,airbnb,stripe,databricks,cloudflare,figma,dropbox,reddit}
+      LEVER_COMPANIES: ${LEVER_COMPANIES:-palantir,spotify,plaid,netflix}
+      ASHBY_BOARDS: ${ASHBY_BOARDS:-ramp,notion,openai,linear,vercel,supabase}
+      ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
+      ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+      ADZUNA_COUNTRY: ${ADZUNA_COUNTRY:-gb}
+      JOOBLE_API_KEY: ${JOOBLE_API_KEY:-}
+    # Lets the backend reach Ollama running on the host (Docker Desktop resolves this
+    # name itself; on Linux the host-gateway mapping provides it).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    # Not published to the host: the browser reaches the API through the frontend.
+    # To open http://localhost:8000/api/docs during development, see docs/DOCKER_GUIDE.md.
+
+  frontend:
+    build:
+      context: ./frontend
+    image: intervo-frontend:local
+    restart: unless-stopped
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Optional local LLM in a container, for machines without a host Ollama install.
+  # Usage: docker compose --profile ollama up -d ollama
+  #        docker compose exec ollama ollama pull qwen3.5:4b
+  # then set OLLAMA_BASE_URL=http://ollama:11434 and LLM_PROVIDER=ollama in .env.
+  # (GPU passthrough needs the NVIDIA Container Toolkit; see docs/LLM_INTEGRATION_GUIDE.md.)
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:0.35.0  # same version as the tested host install
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    # No published port: only the backend reaches it on the internal network.
+
+  # The ML training pipeline (docs/ML_PIPELINE_GUIDE.md). Downloads data, trains, evaluates
+  # and exports a model artifact into backend/ml/ on your machine.
+  # Usage: docker compose --profile ml run --rm ml python -m ml.train
+  ml:
+    profiles: ["ml"]
+    build:
+      context: ./backend
+      target: ml
+    environment:
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+      # Training never touches the database, but it shares the app's settings class,
+      # which requires this variable. The placeholder is never connected to.
+      DATABASE_URL: postgresql+psycopg://not-used@localhost/not-used
+    volumes:
+      - ./backend/ml:/app/ml
+
+  # End-to-end browser test against the running app (docs/TESTING_GUIDE.md).
+  # Usage: docker compose --profile e2e run --rm e2e
+  # Needs APP_ENV=development (or COOKIE_SECURE=false): the browser reaches the app over
+  # plain http://frontend:3000, where browsers refuse "Secure" cookies.
+  e2e:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright:v1.64.1-noble
+    working_dir: /e2e
+    environment:
+      E2E_BASE_URL: http://frontend:3000
+      CI: "1"
+    volumes:
+      - ./e2e:/e2e
+      - e2e_node_modules:/e2e/node_modules
+    command: sh -c "npm ci --no-audit --no-fund && npx playwright test"
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+  # Runs the backend test suite against a separate test database.
+  # Usage: docker compose --profile test run --rm backend-test
+  backend-test:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql+psycopg://intervo:${POSTGRES_PASSWORD}@db:5432/intervo_test
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  e2e_node_modules:  # Linux packages for the e2e container, separate from your machine's
+  pgdata:   # PostgreSQL data files: accounts, profiles, CVs' extracted data, jobs, interviews, reports
+  uploads:  # uploaded CV files (only when CV_KEEP_FILE=true; empty by default)
+  ollama_models:  # models for the optional ollama profile

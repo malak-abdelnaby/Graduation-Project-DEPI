@@ -1,0 +1,10 @@
+# Never copy these into the image: local builds, dependencies (reinstalled with npm ci), secrets.
+node_modules
+.next
+coverage
+.env
+.env.*
+Dockerfile
+.dockerignore
+AGENTS.md
+CLAUDE.md

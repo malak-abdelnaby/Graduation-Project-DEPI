@@ -1,0 +1,387 @@
+# Product management questions. Schema: app/questions/bank.py
+# Product questions rarely have one right answer, so most are problem_solving or
+# situational with a rubric. The rubric describes what a strong answer covers.
+
+- id: pm-001
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, problem_solving]
+  skills: [Prioritization]
+  text: You have ten feature requests and capacity for two this quarter. How do you decide?
+  reference_answer: >-
+    Start from the product goal and the strategy for the quarter, then understand each
+    request: the user problem behind it, how many users it affects and how much it matters
+    to them. Estimate value against effort with the team, and use a lightweight framework
+    such as RICE (reach, impact, confidence, effort) to compare consistently. Consider
+    risks, dependencies and quick wins. Make the decision, explain the reasoning openly to
+    stakeholders, including what is not being done and why, and revisit it as you learn.
+  rubric_points:
+    - id: goals
+      text: tying the decision to goals and strategy
+      keywords: [goal, strategy, objective, okr, vision, outcome]
+    - id: user_problem
+      text: understanding the user problem and impact behind each request
+      keywords: [user problem, impact, reach, customers, pain, value]
+    - id: framework
+      text: a consistent way to weigh value against effort
+      keywords: [rice, effort, framework, score, value vs, impact vs, moscow, cost]
+    - id: communicate
+      text: communicating the decision and what won't be done
+      keywords: [communicat, stakeholder, explain, transparen, say no, trade-off, tradeoff]
+
+- id: pm-002
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking]
+  skills: [Product Analytics]
+  text: How would you measure the success of a new "save for later" feature in an online shop?
+  reference_answer: >-
+    Start from the feature's purpose: helping undecided shoppers come back and buy. Define
+    adoption metrics (the share of visitors who save an item), engagement (return visits to
+    saved items) and the outcome that matters (purchases of saved items, overall conversion
+    and revenue per user). Add guardrails, such as whether it cannibalises immediate
+    purchases. Set a baseline and targets before launch, and use an A/B test to separate
+    the feature's effect from other changes.
+  rubric_points:
+    - id: purpose
+      text: linking metrics to the feature's purpose
+      keywords: [purpose, goal, why, problem, intent]
+    - id: metrics
+      text: adoption, engagement and outcome metrics
+      keywords: [adoption, engagement, conversion, revenue, retention, usage, return]
+    - id: guardrails
+      text: guardrail metrics and side effects
+      keywords: [guardrail, cannibali, side effect, negative, counter metric]
+    - id: method
+      text: baselines, targets and experiments
+      keywords: [baseline, target, a/b, experiment, before launch, control]
+
+- id: pm-003
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, problem_solving]
+  skills: [User Research]
+  text: Users say the mobile app is "confusing". How would you find out what to fix?
+  reference_answer: >-
+    Turn the vague feedback into specifics. Look at analytics for where users drop off or
+    repeat actions, and at support tickets and reviews for patterns. Run usability tests
+    or interviews with a handful of target users doing key tasks, watching where they
+    hesitate or fail rather than asking what they want. Synthesise the findings into the
+    few problems with the biggest impact, prototype solutions, test them again, and measure
+    task success after release.
+  rubric_points:
+    - id: data
+      text: using analytics and existing feedback
+      keywords: [analytics, funnel, drop off, drop-off, support ticket, review, data]
+    - id: research
+      text: observing real users through usability tests or interviews
+      keywords: [usability test, interview, observe, watch, user test, research]
+    - id: synthesise
+      text: prioritising the most impactful problems
+      keywords: [synthes, prioriti, pattern, biggest, theme]
+    - id: validate
+      text: prototyping and validating solutions
+      keywords: [prototype, iterate, test again, validate, measure]
+
+- id: pm-004
+  type: situational
+  roles: [product_manager]
+  competencies: [stakeholder_management, communication]
+  skills: [Product Roadmapping]
+  text: A senior sales leader insists a feature for one large customer must go into the next release, but it doesn't fit the roadmap. What do you do?
+  rubric_points:
+    - id: understand
+      text: understanding the underlying need and the business stakes
+      keywords: [understand, underlying need, why, deal, revenue, listen, ask]
+    - id: evaluate
+      text: evaluating it against goals, other customers and cost
+      keywords: [evaluate, roadmap, other customers, opportunity cost, effort, trade-off, tradeoff, data]
+    - id: options
+      text: exploring options such as a smaller version or a workaround
+      keywords: [option, alternative, workaround, smaller, mvp, phase, compromise]
+    - id: decide_communicate
+      text: making a decision and communicating it clearly
+      keywords: [decide, decision, communicat, transparen, escalat, align, explain]
+
+- id: pm-005
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, communication]
+  skills: [Requirements Gathering]
+  text: How do you write requirements for a feature so that engineering and design can build the right thing?
+  reference_answer: >-
+    Start with the problem, the target users and why it matters, with evidence. State the
+    goal and how success will be measured. Describe user stories or jobs to be done with
+    clear acceptance criteria, and list what is out of scope. Leave room for design and
+    engineering to propose solutions rather than prescribing the UI. Note constraints,
+    edge cases and open questions, and review the document together with the team early,
+    keeping it updated as decisions change.
+  rubric_points:
+    - id: problem
+      text: starting with the problem, users and evidence
+      keywords: [problem, user, why, evidence, context]
+    - id: success
+      text: goals, success metrics and acceptance criteria
+      keywords: [success metric, goal, acceptance criteria, measure]
+    - id: scope
+      text: scope, non-goals and edge cases
+      keywords: [scope, out of scope, non-goal, edge case, constraint]
+    - id: collaboration
+      text: collaborating with design and engineering on the solution
+      keywords: [collaborat, engineer, design, review, together, feedback]
+
+- id: pm-006
+  type: problem_solving
+  roles: [product_manager]
+  seniority: [mid, senior, lead]
+  competencies: [product_thinking, leadership]
+  skills: [Go-to-Market]
+  text: You are launching a paid premium tier for a free product. How would you plan the launch?
+  reference_answer: >-
+    Validate first: which users get the most value, what they would pay for, and how the
+    premium features differ from the free tier without making the free product worse.
+    Define the target segment, pricing hypothesis and success metrics such as conversion to
+    paid and churn. Coordinate across teams: engineering for billing and entitlements,
+    marketing for messaging, support for questions and sales if relevant. Consider a beta
+    or staged rollout to test pricing, then monitor results and iterate.
+  rubric_points:
+    - id: validation
+      text: validating value and willingness to pay
+      keywords: [willingness to pay, validat, research, value, segment, pricing]
+    - id: metrics
+      text: success metrics for the launch
+      keywords: [conversion, metric, churn, revenue, target, kpi]
+    - id: coordination
+      text: coordinating marketing, support, billing and engineering
+      keywords: [marketing, support, billing, engineering, sales, cross-functional, coordinat]
+    - id: rollout
+      text: a staged rollout and iteration
+      keywords: [beta, staged, rollout, pilot, iterate, monitor, test]
+
+- id: pm-007
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [problem_solving, product_thinking]
+  skills: [Product Analytics]
+  text: Daily active users dropped 15% week over week. How would you investigate what happened?
+  reference_answer: >-
+    First check the data itself: whether tracking, a dashboard definition or a logging
+    release changed, since many sudden drops are measurement problems. Then segment the
+    drop by platform, app version, country, acquisition channel and new versus returning
+    users to find where it is concentrated. Line it up against internal events (releases,
+    experiments, outages, marketing changes) and external ones (holidays, competitor
+    launches, app store issues). Form hypotheses, confirm them with data or quick user
+    conversations, and agree on a fix and on how to monitor recovery.
+  rubric_points:
+    - id: data_quality
+      text: ruling out tracking or measurement problems first
+      keywords: [tracking, logging, instrumentation, data issue, measurement, dashboard, definition]
+    - id: segment
+      text: segmenting the drop to find where it is concentrated
+      keywords: [segment, platform, version, country, channel, cohort, new users, break down]
+    - id: causes
+      text: checking internal and external events that line up with it
+      keywords: [release, experiment, outage, bug, seasonal, holiday, competitor, marketing]
+    - id: hypotheses
+      text: forming and testing hypotheses, then acting on the cause
+      keywords: [hypothes, confirm, validate, root cause, fix, monitor]
+
+- id: pm-008
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, problem_solving]
+  skills: [User Research, Product Analytics]
+  text: Many people sign up for a budgeting app but never connect a bank account. How would you improve this?
+  reference_answer: >-
+    Treat connecting an account as the activation step and measure the funnel from sign-up
+    to a connected account, finding the exact steps where people leave. Talk to users who
+    dropped out to learn why: lack of trust, a missing bank, unclear value or a confusing
+    flow. Address the biggest causes, for example by explaining the benefit before asking,
+    showing security reassurances, letting people try the app with manual entries first,
+    or fixing a broken step. Test the changes with an experiment and track activation and
+    longer-term retention, not just the click-through on one screen.
+  rubric_points:
+    - id: funnel
+      text: measuring the activation funnel and where people drop off
+      keywords: [funnel, activation, drop off, drop-off, step, conversion]
+    - id: why
+      text: finding out why people stop through research
+      keywords: [interview, survey, research, talk to users, trust, why]
+    - id: solutions
+      text: concrete ideas that address the main causes
+      keywords: [explain the benefit, value, security, reassur, manual, skip, simplif, onboarding]
+    - id: measure
+      text: testing changes and measuring activation and retention
+      keywords: [a/b, experiment, test, retention, measure, metric]
+
+- id: pm-009
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, stakeholder_management]
+  skills: [Product Roadmapping]
+  text: How do you build a product roadmap, and how do you handle changes to it once it is shared?
+  reference_answer: >-
+    A roadmap starts from the product vision and the goals for the period, and it lists the
+    problems or outcomes the team will tackle, ordered by priority, rather than a fixed list
+    of features with exact dates. Build it with input from users, data, engineering, design
+    and business stakeholders, and show confidence levels, for example now, next and later.
+    Review it regularly, because new evidence should change it. When it changes, explain
+    what changed, why, and what is being delayed, so stakeholders are not surprised.
+  rubric_points:
+    - id: goals
+      text: starting from vision and goals, focused on outcomes
+      keywords: [vision, goal, outcome, strategy, problem, objective]
+    - id: inputs
+      text: gathering input from users, data and stakeholders
+      keywords: [input, user, data, stakeholder, engineering, feedback]
+    - id: flexibility
+      text: keeping it flexible, for example with now, next and later horizons
+      keywords: [now next later, horizon, flexible, confidence, living document, review]
+    - id: communicate
+      text: communicating changes and what gets delayed
+      keywords: [communicat, explain, transparen, why, trade-off, tradeoff, update]
+
+- id: pm-010
+  type: situational
+  roles: [product_manager]
+  competencies: [stakeholder_management, communication]
+  skills: [Agile]
+  text: Engineering tells you a feature will take twice as long as planned, but the launch date has already been shared with customers. What do you do?
+  rubric_points:
+    - id: understand
+      text: understanding why the estimate changed and what is driving it
+      keywords: [understand, why, estimate, complexity, risk, ask, unknown]
+    - id: options
+      text: looking at options such as cutting scope, phasing or adding help
+      keywords: [scope, mvp, phase, cut, option, trade-off, tradeoff, priorit]
+    - id: stakeholders
+      text: telling customers and internal stakeholders early and honestly
+      keywords: [early, inform, customer, stakeholder, honest, transparen, communicat]
+    - id: prevent
+      text: what to change in planning to avoid it next time
+      keywords: [next time, buffer, estimate, retrospective, learn, discovery, spike]
+
+- id: pm-011
+  type: problem_solving
+  roles: [product_manager]
+  competencies: [product_thinking, problem_solving]
+  skills: [A/B Testing, Product Analytics]
+  text: How would you run an A/B test for a redesigned checkout page and decide whether to ship it?
+  reference_answer: >-
+    Write a hypothesis and choose one primary metric, such as checkout conversion, plus
+    guardrail metrics like average order value, errors and refunds. Estimate the sample
+    size needed to detect a meaningful effect and decide the test duration up front,
+    covering full weeks. Randomise users into control and variant, check the split and the
+    tracking, and don't stop early just because the result looks good. Ship if the primary
+    metric improves significantly without hurting the guardrails, and look at important
+    segments such as mobile versus desktop before deciding.
+  rubric_points:
+    - id: hypothesis
+      text: a clear hypothesis and a primary metric
+      keywords: [hypothes, primary metric, conversion, success metric]
+    - id: guardrails
+      text: guardrail metrics that must not get worse
+      keywords: [guardrail, order value, error, refund, side effect, counter metric]
+    - id: design
+      text: sample size, duration and randomisation
+      keywords: [sample size, duration, random, control, power, significan, full week]
+    - id: decision
+      text: how the result is read and the ship decision made
+      keywords: [ship, decide, decision, peek, stop early, segment]
+
+- id: pm-012
+  type: situational
+  roles: [product_manager]
+  seniority: [senior, lead]
+  competencies: [stakeholder_management, leadership]
+  skills: [Prioritization]
+  text: Your engineers want to spend a quarter paying down technical debt, but leadership wants new features. How do you handle it?
+  rubric_points:
+    - id: understand_debt
+      text: understanding the real cost of the debt with the engineers
+      keywords: [cost, slow, incident, bug, velocity, risk, understand]
+    - id: business_terms
+      text: translating the debt into business impact leadership cares about
+      keywords: [business, impact, revenue, customer, speed, delivery, time to market]
+    - id: balance
+      text: proposing a balance instead of all-or-nothing
+      keywords: [balance, percentage, capacity, alongside, incremental, both, compromise]
+    - id: agree_track
+      text: agreeing a plan and showing progress afterwards
+      keywords: [agree, align, plan, measure, track, report, progress]
+
+- id: pm-013
+  type: problem_solving
+  roles: [product_manager]
+  seniority: [intern, junior]
+  competencies: [product_thinking]
+  skills: [Requirements Gathering, Prioritization]
+  text: What is a minimum viable product (MVP), and how would you decide what goes into the first version of a new feature?
+  reference_answer: >-
+    An MVP is the smallest version of a product or feature that lets you learn whether it
+    solves a real problem for users, with the least effort. To scope it, define the core
+    problem and the one or two things a user must be able to do to get value, then cut
+    everything that is nice to have. Decide in advance what you want to learn and how you
+    will measure it. It should still be usable and reliable for that core job, not a
+    broken prototype, and the next versions are shaped by what you learn.
+  rubric_points:
+    - id: definition
+      text: what an MVP is for, namely learning with the least effort
+      keywords: [smallest, minimum, learn, validate, least effort, quickly]
+    - id: core
+      text: focusing on the core problem and must-have features
+      keywords: [core, must-have, must have, essential, problem, nice to have, cut]
+    - id: measure
+      text: deciding what to learn and how to measure it
+      keywords: [measure, metric, feedback, hypothes, success]
+    - id: quality
+      text: keeping it usable and iterating afterwards
+      keywords: [usable, quality, reliable, iterate, next version, improve]
+
+- id: pm-014
+  type: problem_solving
+  roles: [product_manager]
+  seniority: [mid, senior, lead]
+  competencies: [product_thinking, leadership]
+  skills: [Product Analytics]
+  text: How would you choose a North Star metric for a product, and how should it guide the team?
+  reference_answer: >-
+    A North Star metric captures the core value users get from the product and predicts
+    long-term business success, for example nights booked for a travel site or weekly
+    active teams for a collaboration tool. It should be measurable, something the team can
+    influence, and a leading indicator rather than plain revenue. Break it down into input
+    metrics that individual teams can move, and pair it with guardrails so it isn't gamed.
+    Teams then use it to prioritise work and to judge whether launches actually helped,
+    and it is revisited if the strategy changes.
+  rubric_points:
+    - id: value
+      text: reflecting the value users get from the product
+      keywords: [value, core, user, customer, example]
+    - id: properties
+      text: being measurable, influenceable and a leading indicator
+      keywords: [measurable, leading indicator, influence, predict, long-term, not revenue]
+    - id: inputs
+      text: breaking it into input metrics teams can move
+      keywords: [input metric, break down, driver, sub-metric, tree]
+    - id: use
+      text: using it to prioritise and pairing it with guardrails
+      keywords: [prioriti, guardrail, gamed, decision, align, focus]
+
+- id: pm-015
+  type: situational
+  roles: [product_manager]
+  competencies: [ownership, problem_solving]
+  text: The day after a release you owned, customer support reports a sudden spike in complaints. What do you do?
+  rubric_points:
+    - id: assess
+      text: quickly understanding what is broken and who is affected
+      keywords: [assess, impact, how many, severity, reproduc, affected, logs, data]
+    - id: mitigate
+      text: deciding on mitigation such as a rollback, feature flag or hotfix
+      keywords: [rollback, roll back, feature flag, hotfix, disable, mitigat, revert]
+    - id: communicate
+      text: keeping support, users and stakeholders informed
+      keywords: [communicat, support, inform, status, update, customer, stakeholder]
+    - id: learn
+      text: running a blameless review to prevent it happening again
+      keywords: [post-mortem, postmortem, retrospective, blameless, root cause, prevent, learn]

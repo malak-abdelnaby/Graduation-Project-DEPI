@@ -1,0 +1,141 @@
+{
+  "semeval": {
+    "rows": 16003,
+    "by_split": {
+      "beetle/test-unseen-answers": {
+        "answers": 439,
+        "questions": 47,
+        "labels_3way": {
+          "correct": 176,
+          "incorrect": 151,
+          "partial": 112
+        },
+        "labels_5way": {
+          "correct": 176,
+          "partially_correct_incomplete": 112,
+          "contradictory": 111,
+          "non_domain": 23,
+          "irrelevant": 17
+        }
+      },
+      "beetle/test-unseen-questions": {
+        "answers": 819,
+        "questions": 9,
+        "labels_3way": {
+          "correct": 344,
+          "incorrect": 303,
+          "partial": 172
+        },
+        "labels_5way": {
+          "correct": 344,
+          "contradictory": 244,
+          "partially_correct_incomplete": 172,
+          "non_domain": 40,
+          "irrelevant": 19
+        }
+      },
+      "beetle/train": {
+        "answers": 3941,
+        "questions": 47,
+        "labels_3way": {
+          "correct": 1665,
+          "incorrect": 1357,
+          "partial": 919
+        },
+        "labels_5way": {
+          "correct": 1665,
+          "contradictory": 1049,
+          "partially_correct_incomplete": 919,
+          "non_domain": 195,
+          "irrelevant": 113
+        }
+      },
+      "sciEntsBank/test-unseen-answers": {
+        "answers": 540,
+        "questions": 135,
+        "labels_3way": {
+          "correct": 233,
+          "incorrect": 194,
+          "partial": 113
+        },
+        "labels_5way": {
+          "correct": 233,
+          "irrelevant": 133,
+          "partially_correct_incomplete": 113,
+          "contradictory": 58,
+          "non_domain": 3
+        }
+      },
+      "sciEntsBank/test-unseen-domains": {
+        "answers": 4562,
+        "questions": 46,
+        "labels_3way": {
+          "correct": 1917,
+          "incorrect": 1659,
+          "partial": 986
+        },
+        "labels_5way": {
+          "correct": 1917,
+          "irrelevant": 1222,
+          "partially_correct_incomplete": 986,
+          "contradictory": 417,
+          "non_domain": 20
+        }
+      },
+      "sciEntsBank/test-unseen-questions": {
+        "answers": 733,
+        "questions": 15,
+        "labels_3way": {
+          "correct": 301,
+          "incorrect": 257,
+          "partial": 175
+        },
+        "labels_5way": {
+          "correct": 301,
+          "irrelevant": 193,
+          "partially_correct_incomplete": 175,
+          "contradictory": 64
+        }
+      },
+      "sciEntsBank/train": {
+        "answers": 4969,
+        "questions": 135,
+        "labels_3way": {
+          "correct": 2008,
+          "incorrect": 1637,
+          "partial": 1324
+        },
+        "labels_5way": {
+          "correct": 2008,
+          "partially_correct_incomplete": 1324,
+          "irrelevant": 1115,
+          "contradictory": 499,
+          "non_domain": 23
+        }
+      }
+    },
+    "unmapped_labels": [],
+    "empty_answers": 0,
+    "questions_without_reference": 0,
+    "duplicate_rows": 516,
+    "question_overlap_train_vs_test-unseen-questions": 0,
+    "question_overlap_train_vs_test-unseen-domains": 0
+  },
+  "mohler": {
+    "rows": 2273,
+    "questions": 81,
+    "score_avg_mean": 4.184,
+    "score_avg_distribution": {
+      "0.0": 26,
+      "1.0": 11,
+      "2.0": 254,
+      "3.0": 159,
+      "4.0": 702,
+      "5.0": 1121
+    },
+    "empty_answers": 0,
+    "inter_grader_spearman": 0.601,
+    "inter_grader_pearson": 0.597,
+    "inter_grader_mean_abs_diff": 0.748
+  }
+}

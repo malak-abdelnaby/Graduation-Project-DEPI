@@ -1,0 +1,28 @@
+# Runtime dependencies for the Intervo backend.
+# Every version is pinned exactly so builds are reproducible.
+# To upgrade: change a pin, rebuild, run the full test suite, then update docs if behaviour changed.
+fastapi==0.143.2
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
+pydantic-settings==2.16.0
+email-validator==2.3.0
+sqlalchemy==2.1.4
+psycopg[binary]==3.3.6
+alembic==1.20.0
+argon2-cffi==25.1.0
+# Phase 3: file uploads, CV/job parsing, question bank
+python-multipart==0.0.32
+pypdf==6.21.4
+python-docx==1.2.0
+pyyaml==6.0.3
+spacy==3.8.16
+# Phase 4: ML inference. CPU-only PyTorch keeps the image ~1.5 GB smaller than the CUDA build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+sentence-transformers==6.1.0
+transformers==5.20.0
+huggingface-hub==1.33.0  # sentence-transformers 6.1 needs <2
+scikit-learn==1.9.1
+numpy==2.5.4
+scipy==1.18.1
+joblib==1.6.0

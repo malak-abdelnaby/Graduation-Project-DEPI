@@ -1,0 +1,1349 @@
+{
+  "version": "20261016-random_forest",
+  "created_at": "2026-10-16T13:29:55+00:00",
+  "git_commit": "7f677bc+wip",
+  "task": "3-class correctness of an answer compared with a reference answer",
+  "labels": [
+    "incorrect",
+    "partial",
+    "correct"
+  ],
+  "label_mapping_from_semeval_5way": {
+    "correct": "correct",
+    "partially_correct_incomplete": "partial",
+    "contradictory": "incorrect",
+    "irrelevant": "incorrect",
+    "non_domain": "incorrect"
+  },
+  "features": [
+    "tfidf_cosine",
+    "embed_cosine_ref",
+    "embed_cosine_question",
+    "ref_token_recall",
+    "answer_token_precision",
+    "new_info_recall",
+    "question_token_share",
+    "log_answer_tokens",
+    "length_ratio",
+    "negation_mismatch"
+  ],
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "training_data": {
+    "dataset": "SemEval-2013 Task 7 (5-way)",
+    "sha256": "57c14e5c260d8cfd774f3fb954985d94bcfa3407029bfe585179650b907dbf9b",
+    "licence": "CC BY-SA 3.0",
+    "citation": "Dzikovska, M. O. et al. (2013). SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge. SemEval 2013.",
+    "split": "train (beetle + sciEntsBank)",
+    "answers": 8910,
+    "questions": 182,
+    "label_counts": {
+      "correct": 3673,
+      "incorrect": 2994,
+      "partial": 2243
+    }
+  },
+  "transfer_data": {
+    "dataset": "Mohler et al. 2011 short answer grading (v2.0)",
+    "sha256": "5abee7ee804a2c5ae802b226230fb14c5bdb894f0f33bab6e20b4e7f1ed89247",
+    "licence": "GNU GPL (stated on the authors' download page); used for evaluation only",
+    "citation": "Mohler, M., Bunescu, R., Mihalcea, R. (2011). Learning to Grade Short Answer Questions using Semantic Similarity Measures and Dependency Graph Alignments. ACL.",
+    "answers": 2273
+  },
+  "cross_validation": {
+    "scheme": "GroupKFold(5) by question, shuffled, seed 42",
+    "scoring": "macro-F1",
+    "results": {
+      "majority": {
+        "cv_macro_f1_mean": 0.1959,
+        "cv_macro_f1_std": 0.0172,
+        "best_params": {},
+        "configurations_tried": 1
+      },
+      "tfidf_threshold": {
+        "cv_macro_f1_mean": 0.39,
+        "cv_macro_f1_std": 0.0177,
+        "best_params": {},
+        "configurations_tried": 1
+      },
+      "logistic_regression": {
+        "cv_macro_f1_mean": 0.5202,
+        "cv_macro_f1_std": 0.0181,
+        "best_params": {
+          "clf__C": 0.1,
+          "clf__class_weight": "balanced"
+        },
+        "configurations_tried": 6
+      },
+      "random_forest": {
+        "cv_macro_f1_mean": 0.5409,
+        "cv_macro_f1_std": 0.0174,
+        "best_params": {
+          "clf__class_weight": "balanced_subsample",
+          "clf__max_depth": 12,
+          "clf__min_samples_leaf": 5
+        },
+        "configurations_tried": 8
+      }
+    }
+  },
+  "selected_model": "random_forest",
+  "selected_params": {
+    "clf__class_weight": "balanced_subsample",
+    "clf__max_depth": 12,
+    "clf__min_samples_leaf": 5
+  },
+  "feature_importance": {
+    "embed_cosine_ref": 0.1615,
+    "tfidf_cosine": 0.1427,
+    "length_ratio": 0.1248,
+    "ref_token_recall": 0.113,
+    "new_info_recall": 0.1061,
+    "embed_cosine_question": 0.106,
+    "answer_token_precision": 0.0934,
+    "log_answer_tokens": 0.0805,
+    "question_token_share": 0.0484,
+    "negation_mismatch": 0.0236
+  },
+  "test_results": {
+    "majority": {
+      "beetle/test-unseen-answers": {
+        "n": 439,
+        "macro_f1": 0.1908,
+        "weighted_f1": 0.2295,
+        "accuracy": 0.4009,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 151
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 112
+          },
+          "correct": {
+            "precision": 0.4009,
+            "recall": 1.0,
+            "f1": 0.5724,
+            "support": 176
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              151
+            ],
+            [
+              0,
+              0,
+              112
+            ],
+            [
+              0,
+              0,
+              176
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-answers": {
+        "n": 540,
+        "macro_f1": 0.2009,
+        "weighted_f1": 0.2601,
+        "accuracy": 0.4315,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 194
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 113
+          },
+          "correct": {
+            "precision": 0.4315,
+            "recall": 1.0,
+            "f1": 0.6028,
+            "support": 233
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              194
+            ],
+            [
+              0,
+              0,
+              113
+            ],
+            [
+              0,
+              0,
+              233
+            ]
+          ]
+        }
+      },
+      "beetle/test-unseen-questions": {
+        "n": 819,
+        "macro_f1": 0.1972,
+        "weighted_f1": 0.2485,
+        "accuracy": 0.42,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 303
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 172
+          },
+          "correct": {
+            "precision": 0.42,
+            "recall": 1.0,
+            "f1": 0.5916,
+            "support": 344
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              303
+            ],
+            [
+              0,
+              0,
+              172
+            ],
+            [
+              0,
+              0,
+              344
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-questions": {
+        "n": 733,
+        "macro_f1": 0.1941,
+        "weighted_f1": 0.2391,
+        "accuracy": 0.4106,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 257
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 175
+          },
+          "correct": {
+            "precision": 0.4106,
+            "recall": 1.0,
+            "f1": 0.5822,
+            "support": 301
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              257
+            ],
+            [
+              0,
+              0,
+              175
+            ],
+            [
+              0,
+              0,
+              301
+            ]
+          ]
+        }
+      },
+      "combined/test-unseen-questions": {
+        "n": 1552,
+        "macro_f1": 0.1957,
+        "weighted_f1": 0.244,
+        "accuracy": 0.4156,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 560
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 347
+          },
+          "correct": {
+            "precision": 0.4156,
+            "recall": 1.0,
+            "f1": 0.5872,
+            "support": 645
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              560
+            ],
+            [
+              0,
+              0,
+              347
+            ],
+            [
+              0,
+              0,
+              645
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-domains": {
+        "n": 4562,
+        "macro_f1": 0.1973,
+        "weighted_f1": 0.2487,
+        "accuracy": 0.4202,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1659
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 986
+          },
+          "correct": {
+            "precision": 0.4202,
+            "recall": 1.0,
+            "f1": 0.5918,
+            "support": 1917
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              0,
+              1659
+            ],
+            [
+              0,
+              0,
+              986
+            ],
+            [
+              0,
+              0,
+              1917
+            ]
+          ]
+        }
+      }
+    },
+    "tfidf_threshold": {
+      "beetle/test-unseen-answers": {
+        "n": 439,
+        "macro_f1": 0.4186,
+        "weighted_f1": 0.4715,
+        "accuracy": 0.5626,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.597,
+            "recall": 0.5298,
+            "f1": 0.5614,
+            "support": 151
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 112
+          },
+          "correct": {
+            "precision": 0.5475,
+            "recall": 0.9489,
+            "f1": 0.6944,
+            "support": 176
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              80,
+              0,
+              71
+            ],
+            [
+              45,
+              0,
+              67
+            ],
+            [
+              9,
+              0,
+              167
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-answers": {
+        "n": 540,
+        "macro_f1": 0.3971,
+        "weighted_f1": 0.4724,
+        "accuracy": 0.5333,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.4811,
+            "recall": 0.7216,
+            "f1": 0.5773,
+            "support": 194
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 113
+          },
+          "correct": {
+            "precision": 0.5944,
+            "recall": 0.6352,
+            "f1": 0.6141,
+            "support": 233
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              140,
+              0,
+              54
+            ],
+            [
+              66,
+              0,
+              47
+            ],
+            [
+              85,
+              0,
+              148
+            ]
+          ]
+        }
+      },
+      "beetle/test-unseen-questions": {
+        "n": 819,
+        "macro_f1": 0.414,
+        "weighted_f1": 0.4931,
+        "accuracy": 0.5641,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5842,
+            "recall": 0.5611,
+            "f1": 0.5724,
+            "support": 303
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 172
+          },
+          "correct": {
+            "precision": 0.553,
+            "recall": 0.8488,
+            "f1": 0.6697,
+            "support": 344
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              170,
+              0,
+              133
+            ],
+            [
+              69,
+              0,
+              103
+            ],
+            [
+              52,
+              0,
+              292
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-questions": {
+        "n": 733,
+        "macro_f1": 0.4031,
+        "weighted_f1": 0.4634,
+        "accuracy": 0.5402,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5305,
+            "recall": 0.5759,
+            "f1": 0.5522,
+            "support": 257
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 175
+          },
+          "correct": {
+            "precision": 0.5463,
+            "recall": 0.8239,
+            "f1": 0.657,
+            "support": 301
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              148,
+              0,
+              109
+            ],
+            [
+              78,
+              0,
+              97
+            ],
+            [
+              53,
+              0,
+              248
+            ]
+          ]
+        }
+      },
+      "combined/test-unseen-questions": {
+        "n": 1552,
+        "macro_f1": 0.4089,
+        "weighted_f1": 0.479,
+        "accuracy": 0.5528,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5579,
+            "recall": 0.5679,
+            "f1": 0.5628,
+            "support": 560
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 347
+          },
+          "correct": {
+            "precision": 0.5499,
+            "recall": 0.8372,
+            "f1": 0.6638,
+            "support": 645
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              318,
+              0,
+              242
+            ],
+            [
+              147,
+              0,
+              200
+            ],
+            [
+              105,
+              0,
+              540
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-domains": {
+        "n": 4562,
+        "macro_f1": 0.4121,
+        "weighted_f1": 0.4861,
+        "accuracy": 0.5539,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5438,
+            "recall": 0.6468,
+            "f1": 0.5909,
+            "support": 1659
+          },
+          "partial": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 986
+          },
+          "correct": {
+            "precision": 0.5616,
+            "recall": 0.7585,
+            "f1": 0.6454,
+            "support": 1917
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              1073,
+              0,
+              586
+            ],
+            [
+              437,
+              0,
+              549
+            ],
+            [
+              463,
+              0,
+              1454
+            ]
+          ]
+        }
+      }
+    },
+    "logistic_regression": {
+      "beetle/test-unseen-answers": {
+        "n": 439,
+        "macro_f1": 0.5859,
+        "weighted_f1": 0.6111,
+        "accuracy": 0.6333,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.675,
+            "recall": 0.5364,
+            "f1": 0.5978,
+            "support": 151
+          },
+          "partial": {
+            "precision": 0.5362,
+            "recall": 0.3304,
+            "f1": 0.4088,
+            "support": 112
+          },
+          "correct": {
+            "precision": 0.64,
+            "recall": 0.9091,
+            "f1": 0.7512,
+            "support": 176
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              81,
+              25,
+              45
+            ],
+            [
+              30,
+              37,
+              45
+            ],
+            [
+              9,
+              7,
+              160
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-answers": {
+        "n": 540,
+        "macro_f1": 0.4718,
+        "weighted_f1": 0.4928,
+        "accuracy": 0.4815,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5775,
+            "recall": 0.634,
+            "f1": 0.6044,
+            "support": 194
+          },
+          "partial": {
+            "precision": 0.2546,
+            "recall": 0.4867,
+            "f1": 0.3343,
+            "support": 113
+          },
+          "correct": {
+            "precision": 0.7387,
+            "recall": 0.3519,
+            "f1": 0.4767,
+            "support": 233
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              123,
+              58,
+              13
+            ],
+            [
+              42,
+              55,
+              16
+            ],
+            [
+              48,
+              103,
+              82
+            ]
+          ]
+        }
+      },
+      "beetle/test-unseen-questions": {
+        "n": 819,
+        "macro_f1": 0.483,
+        "weighted_f1": 0.5122,
+        "accuracy": 0.5153,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5943,
+            "recall": 0.3432,
+            "f1": 0.4351,
+            "support": 303
+          },
+          "partial": {
+            "precision": 0.3,
+            "recall": 0.436,
+            "f1": 0.3555,
+            "support": 172
+          },
+          "correct": {
+            "precision": 0.6168,
+            "recall": 0.7064,
+            "f1": 0.6585,
+            "support": 344
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              104,
+              113,
+              86
+            ],
+            [
+              32,
+              75,
+              65
+            ],
+            [
+              39,
+              62,
+              243
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-questions": {
+        "n": 733,
+        "macro_f1": 0.521,
+        "weighted_f1": 0.5337,
+        "accuracy": 0.5198,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6135,
+            "recall": 0.4942,
+            "f1": 0.5474,
+            "support": 257
+          },
+          "partial": {
+            "precision": 0.3343,
+            "recall": 0.6343,
+            "f1": 0.4379,
+            "support": 175
+          },
+          "correct": {
+            "precision": 0.7371,
+            "recall": 0.4751,
+            "f1": 0.5778,
+            "support": 301
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              127,
+              111,
+              19
+            ],
+            [
+              32,
+              111,
+              32
+            ],
+            [
+              48,
+              110,
+              143
+            ]
+          ]
+        }
+      },
+      "combined/test-unseen-questions": {
+        "n": 1552,
+        "macro_f1": 0.5057,
+        "weighted_f1": 0.5267,
+        "accuracy": 0.5174,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6047,
+            "recall": 0.4125,
+            "f1": 0.4904,
+            "support": 560
+          },
+          "partial": {
+            "precision": 0.3196,
+            "recall": 0.536,
+            "f1": 0.4004,
+            "support": 347
+          },
+          "correct": {
+            "precision": 0.6565,
+            "recall": 0.5984,
+            "f1": 0.6261,
+            "support": 645
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              231,
+              224,
+              105
+            ],
+            [
+              64,
+              186,
+              97
+            ],
+            [
+              87,
+              172,
+              386
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-domains": {
+        "n": 4562,
+        "macro_f1": 0.521,
+        "weighted_f1": 0.5542,
+        "accuracy": 0.5458,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.5683,
+            "recall": 0.5539,
+            "f1": 0.5611,
+            "support": 1659
+          },
+          "partial": {
+            "precision": 0.3111,
+            "recall": 0.3935,
+            "f1": 0.3475,
+            "support": 986
+          },
+          "correct": {
+            "precision": 0.6967,
+            "recall": 0.6171,
+            "f1": 0.6545,
+            "support": 1917
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              919,
+              509,
+              231
+            ],
+            [
+              314,
+              388,
+              284
+            ],
+            [
+              384,
+              350,
+              1183
+            ]
+          ]
+        }
+      }
+    },
+    "random_forest": {
+      "beetle/test-unseen-answers": {
+        "n": 439,
+        "macro_f1": 0.6315,
+        "weighted_f1": 0.6507,
+        "accuracy": 0.6651,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.7835,
+            "recall": 0.5033,
+            "f1": 0.6129,
+            "support": 151
+          },
+          "partial": {
+            "precision": 0.5464,
+            "recall": 0.4732,
+            "f1": 0.5072,
+            "support": 112
+          },
+          "correct": {
+            "precision": 0.6653,
+            "recall": 0.9261,
+            "f1": 0.7743,
+            "support": 176
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              76,
+              34,
+              41
+            ],
+            [
+              18,
+              53,
+              41
+            ],
+            [
+              3,
+              10,
+              163
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-answers": {
+        "n": 540,
+        "macro_f1": 0.5619,
+        "weighted_f1": 0.5911,
+        "accuracy": 0.5833,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6376,
+            "recall": 0.7526,
+            "f1": 0.6903,
+            "support": 194
+          },
+          "partial": {
+            "precision": 0.3273,
+            "recall": 0.4779,
+            "f1": 0.3885,
+            "support": 113
+          },
+          "correct": {
+            "precision": 0.7877,
+            "recall": 0.4936,
+            "f1": 0.6069,
+            "support": 233
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              146,
+              36,
+              12
+            ],
+            [
+              40,
+              54,
+              19
+            ],
+            [
+              43,
+              75,
+              115
+            ]
+          ]
+        }
+      },
+      "beetle/test-unseen-questions": {
+        "n": 819,
+        "macro_f1": 0.5058,
+        "weighted_f1": 0.5305,
+        "accuracy": 0.5385,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6757,
+            "recall": 0.33,
+            "f1": 0.4435,
+            "support": 303
+          },
+          "partial": {
+            "precision": 0.3373,
+            "recall": 0.5,
+            "f1": 0.4028,
+            "support": 172
+          },
+          "correct": {
+            "precision": 0.613,
+            "recall": 0.7413,
+            "f1": 0.6711,
+            "support": 344
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              100,
+              109,
+              94
+            ],
+            [
+              19,
+              86,
+              67
+            ],
+            [
+              29,
+              60,
+              255
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-questions": {
+        "n": 733,
+        "macro_f1": 0.5484,
+        "weighted_f1": 0.5677,
+        "accuracy": 0.5566,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6099,
+            "recall": 0.5292,
+            "f1": 0.5667,
+            "support": 257
+          },
+          "partial": {
+            "precision": 0.3588,
+            "recall": 0.5371,
+            "f1": 0.4302,
+            "support": 175
+          },
+          "correct": {
+            "precision": 0.7177,
+            "recall": 0.5914,
+            "f1": 0.6485,
+            "support": 301
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              136,
+              85,
+              36
+            ],
+            [
+              47,
+              94,
+              34
+            ],
+            [
+              40,
+              83,
+              178
+            ]
+          ]
+        }
+      },
+      "combined/test-unseen-questions": {
+        "n": 1552,
+        "macro_f1": 0.5284,
+        "weighted_f1": 0.551,
+        "accuracy": 0.547,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6361,
+            "recall": 0.4214,
+            "f1": 0.507,
+            "support": 560
+          },
+          "partial": {
+            "precision": 0.3482,
+            "recall": 0.5187,
+            "f1": 0.4167,
+            "support": 347
+          },
+          "correct": {
+            "precision": 0.6521,
+            "recall": 0.6713,
+            "f1": 0.6616,
+            "support": 645
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              236,
+              194,
+              130
+            ],
+            [
+              66,
+              180,
+              101
+            ],
+            [
+              69,
+              143,
+              433
+            ]
+          ]
+        }
+      },
+      "sciEntsBank/test-unseen-domains": {
+        "n": 4562,
+        "macro_f1": 0.5539,
+        "weighted_f1": 0.5873,
+        "accuracy": 0.5868,
+        "per_class": {
+          "incorrect": {
+            "precision": 0.6199,
+            "recall": 0.6281,
+            "f1": 0.624,
+            "support": 1659
+          },
+          "partial": {
+            "precision": 0.3684,
+            "recall": 0.3732,
+            "f1": 0.3708,
+            "support": 986
+          },
+          "correct": {
+            "precision": 0.6732,
+            "recall": 0.6609,
+            "f1": 0.667,
+            "support": 1917
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "incorrect",
+            "partial",
+            "correct"
+          ],
+          "rows_true_cols_pred": [
+            [
+              1042,
+              342,
+              275
+            ],
+            [
+              278,
+              368,
+              340
+            ],
+            [
+              361,
+              289,
+              1267
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "mohler_transfer_spearman": {
+    "tfidf_threshold": 0.4094,
+    "logistic_regression": 0.5254,
+    "random_forest": 0.5809,
+    "raw_feature:tfidf_cosine": 0.5442,
+    "raw_feature:embed_cosine_ref": 0.4826,
+    "human_inter_grader": 0.601
+  },
+  "acceptance": {
+    "rule": "selected model macro-F1 > both baselines on combined unseen-questions test",
+    "selected_macro_f1": 0.5284,
+    "best_baseline_macro_f1": 0.4089,
+    "accepted": true
+  },
+  "random_seed": 42,
+  "libraries": {
+    "python": "3.12.15",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "torch": "2.14.1+cpu",
+    "sentence-transformers": "6.1.0"
+  },
+  "runtime_seconds": 413,
+  "artifact_licence": "CC BY-SA 3.0 (trained on CC BY-SA data; see docs/DATASET_FEASIBILITY.md section 4)",
+  "intended_use": "Practice feedback in Intervo: how closely a technical answer matches a curated reference answer. Not for hiring decisions.",
+  "not_for": [
+    "behavioural answers",
+    "questions without a reference answer",
+    "judging communication, seniority or overall interview performance"
+  ]
+}

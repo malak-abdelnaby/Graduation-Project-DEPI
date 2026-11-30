@@ -1,0 +1,166 @@
+# HR / screening questions for every role (interview type "hr"). Schema: app/questions/bank.py
+#
+# These are the questions a recruiter or HR partner typically asks: motivation, career
+# goals, self-awareness, working style, expectations. There are no reference answers: a
+# good answer is honest, specific and connected to the role. Rubric points describe what a
+# well-structured answer usually includes; the keyword check only looks for signs of them.
+
+- id: hr-001
+  type: hr
+  roles: [any]
+  competencies: [communication, ownership]
+  text: Tell me about yourself and what brings you to this role.
+  rubric_points:
+    - id: background
+      text: a short summary of your background and current situation
+      keywords: [i am, i'm, currently, background, graduated, experience, years, worked as, studied]
+    - id: highlights
+      text: one or two relevant achievements or strengths
+      keywords: [achieved, built, led, delivered, proud, strength, improved, launched, award]
+    - id: motivation
+      text: why this role is the right next step for you
+      keywords: [interested, excited, motivated, next step, looking for, because, this role, opportunity, passion]
+
+- id: hr-002
+  type: hr
+  roles: [any]
+  competencies: [adaptability, ownership]
+  text: Where do you see your career in the next three to five years?
+  rubric_points:
+    - id: direction
+      text: a clear direction or goal for your career
+      keywords: [goal, aim, see myself, grow, become, lead, specialise, specialize, senior, expert]
+    - id: plan
+      text: how you plan to get there (skills, experiences)
+      keywords: [learn, develop, skills, certification, course, mentor, experience, practice, plan]
+    - id: fit
+      text: how this role helps you get there
+      keywords: [this role, this company, this position, here, opportunity, help me, align]
+
+- id: hr-003
+  type: hr
+  roles: [any]
+  competencies: [communication, adaptability]
+  text: What would you say is your biggest strength, and what is one area you are actively working to improve?
+  rubric_points:
+    - id: strength
+      text: a specific strength backed by an example
+      keywords: [strength, good at, strong, for example, for instance, when i, such as]
+    - id: weakness
+      text: an honest area for improvement
+      keywords: [improve, weakness, working on, struggle, not as strong, area, develop]
+    - id: action
+      text: the concrete steps you are taking to improve it
+      keywords: [i started, i am taking, course, practice, feedback, mentor, each week, reading, learning]
+
+- id: hr-004
+  type: hr
+  roles: [any]
+  competencies: [communication, ownership]
+  text: Why are you looking to leave your current role, or why are you looking for a new opportunity now?
+  rubric_points:
+    - id: honest_reason
+      text: an honest, professional reason
+      keywords: [looking for, growth, challenge, opportunity, learn, scope, responsibility, relocat, contract]
+    - id: positive
+      text: a positive framing without criticising past employers
+      keywords: [grateful, learned, enjoyed, valuable, appreciate, great team, positive]
+    - id: forward
+      text: what you are looking for next
+      keywords: [next, looking for, want to, hope to, this role, environment, team]
+
+- id: hr-005
+  type: hr
+  roles: [any]
+  competencies: [teamwork, communication]
+  text: Describe the kind of work environment and team where you do your best work.
+  rubric_points:
+    - id: environment
+      text: the environment or culture that suits you
+      keywords: [environment, culture, collaborative, autonomy, remote, office, fast-paced, structured, flexible]
+    - id: example
+      text: an example of when this worked well for you
+      keywords: [for example, when i, in my last, at my previous, once, project]
+    - id: adaptability
+      text: how you adapt when the environment is different
+      keywords: [adapt, adjust, flexible, different, learn, open to, also work]
+
+- id: hr-006
+  type: hr
+  roles: [any]
+  competencies: [adaptability, communication]
+  text: How do you handle critical feedback? Can you give an example?
+  rubric_points:
+    - id: attitude
+      text: your attitude toward feedback
+      keywords: [listen, open, appreciate, value, learn, constructive, opportunity]
+    - id: example
+      text: a specific time you received critical feedback
+      keywords: [for example, once, when, my manager, my lead, review, told me, pointed out]
+    - id: change
+      text: what you changed as a result
+      keywords: [changed, improved, started, now i, since then, as a result, adjusted]
+
+- id: hr-007
+  type: hr
+  roles: [any]
+  competencies: [product_thinking, communication]
+  text: What do you know about our company or product, and why do you want to work here?
+  rubric_points:
+    - id: research
+      text: specific facts showing you researched the company
+      keywords: [product, mission, customers, market, founded, recently, announced, values, users]
+    - id: connection
+      text: a genuine connection between the company and your interests
+      keywords: [because, excites, interested, care about, passionate, align, resonate]
+    - id: contribution
+      text: what you would contribute
+      keywords: [contribute, bring, help, add, experience in, skills in, impact]
+
+- id: hr-008
+  type: hr
+  roles: [any]
+  competencies: [ownership, stakeholder_management]
+  text: How do you prioritise when you have several urgent tasks and limited time?
+  rubric_points:
+    - id: method
+      text: a method you use to prioritise
+      keywords: [prioritise, prioritize, urgent, important, impact, deadline, list, matrix, rank]
+    - id: communication
+      text: how you communicate trade-offs with others
+      keywords: [communicate, inform, manager, stakeholder, expectations, align, let them know, discuss]
+    - id: example
+      text: an example of doing this
+      keywords: [for example, once, last month, when i, in my last, at my previous]
+
+- id: hr-009
+  type: hr
+  roles: [any]
+  competencies: [communication, stakeholder_management]
+  text: What are your salary expectations, and how flexible are you?
+  rubric_points:
+    - id: research
+      text: a range based on research of the market or role
+      keywords: [range, market, research, based on, industry, average, around, between]
+    - id: total_package
+      text: awareness of the whole package, not only base salary
+      keywords: [package, benefits, bonus, equity, growth, learning, total, overall]
+    - id: flexibility
+      text: openness to discuss
+      keywords: [flexible, open, discuss, negotiate, depending, depends, willing]
+
+- id: hr-010
+  type: hr
+  roles: [any]
+  competencies: [communication, ownership]
+  text: Do you have any questions for us about the role or the team?
+  rubric_points:
+    - id: role_question
+      text: a thoughtful question about the role or expectations
+      keywords: [role, expectations, success, first months, day-to-day, responsibilities, measure]
+    - id: team_question
+      text: a question about the team, culture or ways of working
+      keywords: [team, culture, collaborate, manager, process, ways of working, growth]
+    - id: next_steps
+      text: interest in next steps or growth
+      keywords: [next steps, timeline, growth, career path, development, learn]

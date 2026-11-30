@@ -1,0 +1,4 @@
+# Extra tools for the ML training pipeline (backend/ml). Not installed in the runtime image.
+-r requirements.txt
+-r requirements-ai.txt
+pandas==3.0.6

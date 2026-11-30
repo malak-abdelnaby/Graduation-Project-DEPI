@@ -1,0 +1,357 @@
+# Behavioural and situational questions for every role. Schema: app/questions/bank.py
+#
+# Behavioural questions ("Tell me about a time...") are best answered with the STAR
+# structure: Situation, Task, Action, Result (plus what you learned). Their rubric points
+# follow STAR. The keyword check only looks for signs of each part; it doesn't judge quality.
+# There are no reference answers: a good answer is the candidate's own true story.
+
+- id: gen-001
+  type: behavioral
+  roles: [any]
+  competencies: [problem_solving, ownership]
+  text: Tell me about a difficult problem you solved. What made it difficult, and how did you approach it?
+  rubric_points: &star
+    - id: situation
+      text: the situation and why it mattered
+      keywords: [situation, context, at the time, project, the problem, we were, our team, my team, deadline]
+    - id: action
+      text: the specific actions you personally took
+      keywords: [i decided, i built, i led, i proposed, i organised, i organized, i wrote, i created, i set up, i suggested, i reached out, i analysed, i analyzed, i investigated, i talked, i worked, my role]
+    - id: result
+      text: the result, ideally with a measurable outcome
+      keywords: [result, outcome, as a result, impact, improved, reduced, increased, saved, delivered, percent, launched, finished]
+    - id: reflection
+      text: what you learned or would do differently
+      keywords: [learned, learnt, lesson, next time, differently, in hindsight, reflect, takeaway]
+
+- id: gen-002
+  type: behavioral
+  roles: [any]
+  competencies: [teamwork, communication]
+  text: Describe a time you disagreed with a teammate. How did you handle it, and what happened?
+  rubric_points: *star
+
+- id: gen-003
+  type: behavioral
+  roles: [any]
+  competencies: [adaptability, ownership]
+  text: Tell me about a mistake you made at work or on a project. What did you do about it?
+  rubric_points: *star
+
+- id: gen-004
+  type: behavioral
+  roles: [any]
+  competencies: [adaptability]
+  text: Tell me about a time you had to learn something new quickly to get a task done.
+  rubric_points: *star
+
+- id: gen-005
+  type: behavioral
+  roles: [any]
+  competencies: [ownership]
+  text: Describe a time you took initiative on something that wasn't strictly your responsibility.
+  rubric_points: *star
+
+- id: gen-006
+  type: behavioral
+  roles: [any]
+  seniority: [mid, senior, lead]
+  competencies: [leadership, teamwork]
+  text: Tell me about a time you helped a colleague improve or grow. What did you do?
+  rubric_points: *star
+
+- id: gen-007
+  type: behavioral
+  roles: [any]
+  competencies: [communication, stakeholder_management]
+  text: Describe a time you had to explain something complex to someone without your technical background.
+  rubric_points: *star
+
+- id: gen-008
+  type: behavioral
+  roles: [any]
+  competencies: [ownership, problem_solving]
+  text: Tell me about a time you had several urgent tasks and a fixed deadline. How did you prioritise?
+  rubric_points: *star
+
+- id: gen-009
+  type: behavioral
+  roles: [any]
+  competencies: [adaptability, communication]
+  text: Tell me about a time you received critical feedback. How did you respond?
+  rubric_points: *star
+
+- id: gen-010
+  type: behavioral
+  roles: [any]
+  competencies: [teamwork]
+  text: Describe the most successful team project you've been part of. What was your contribution?
+  rubric_points: *star
+
+- id: gen-011
+  type: behavioral
+  roles: [any]
+  seniority: [mid, senior, lead]
+  competencies: [leadership, stakeholder_management]
+  text: Tell me about a time you had to persuade others to support your idea or approach.
+  rubric_points: *star
+
+- id: gen-012
+  type: behavioral
+  roles: [any]
+  competencies: [problem_solving, adaptability]
+  text: Describe a project that didn't go as planned. What happened, and what did you learn?
+  rubric_points: *star
+
+- id: gen-013
+  type: behavioral
+  roles: [backend_engineer, frontend_engineer, data_scientist]
+  competencies: [problem_solving, ownership]
+  text: Tell me about a technical decision you made that you would make differently today.
+  rubric_points: *star
+
+- id: gen-014
+  type: behavioral
+  roles: [data_analyst, data_scientist, product_manager]
+  competencies: [stakeholder_management, communication]
+  text: Tell me about a time your analysis or recommendation changed a decision.
+  rubric_points: *star
+
+- id: gen-015
+  type: situational
+  roles: [any]
+  competencies: [communication, ownership]
+  text: You realise you won't meet a deadline you committed to. What do you do?
+  rubric_points:
+    - id: early
+      text: raising it early instead of waiting
+      keywords: [early, as soon as, immediately, right away, proactive, don't wait]
+    - id: options
+      text: offering options such as reduced scope or a new date
+      keywords: [option, scope, priorit, new date, trade-off, tradeoff, alternative, help]
+    - id: transparency
+      text: being transparent about the reason and the plan
+      keywords: [transparen, honest, explain, reason, plan, communicat]
+    - id: prevention
+      text: what you'd change to avoid it next time
+      keywords: [next time, estimate, learn, prevent, buffer, retrospective]
+
+- id: gen-016
+  type: situational
+  roles: [any]
+  competencies: [teamwork, communication]
+  text: A teammate regularly misses their part of shared work, and it's affecting the team. How do you handle it?
+  rubric_points:
+    - id: private_conversation
+      text: talking to them directly and privately first
+      keywords: [talk, conversation, privately, one-on-one, "1:1", directly, ask]
+    - id: empathy
+      text: trying to understand their side
+      keywords: [understand, listen, reason, empath, workload, personal, support]
+    - id: agreement
+      text: agreeing on concrete next steps
+      keywords: [agree, expectation, plan, next step, clear, deadline]
+    - id: escalation
+      text: when and how you would escalate
+      keywords: [escalat, manager, lead, if it continues, if nothing changes]
+
+- id: gen-017
+  type: situational
+  roles: [any]
+  competencies: [problem_solving, adaptability]
+  text: You're given a task with very unclear requirements and the person who asked is unavailable for a week. What do you do?
+  rubric_points:
+    - id: clarify
+      text: gathering context from other sources
+      keywords: [context, documentation, colleague, other people, ask someone, existing, history]
+    - id: assumptions
+      text: writing down assumptions and the most likely goal
+      keywords: [assum, document, write down, goal, most likely, hypothes]
+    - id: incremental
+      text: starting with a small, reversible piece of work
+      keywords: [small, prototype, draft, incremental, reversible, mvp, first version]
+    - id: checkin
+      text: checking in as soon as the person is available
+      keywords: [check in, review, feedback, confirm, follow up, follow-up, message]
+
+- id: gen-018
+  type: situational
+  roles: [any]
+  competencies: [ownership, communication]
+  text: Just before a release, you find a bug that you think is serious, but the release date is important to the business. What do you do?
+  rubric_points:
+    - id: assess
+      text: assessing how severe the bug is and who it affects
+      keywords: [severity, impact, how many users, assess, reproduc, risk, affect]
+    - id: inform
+      text: informing the right people quickly with the facts
+      keywords: [inform, tell, flag, raise, communicat, stakeholder, manager, team]
+    - id: options
+      text: offering options such as a fix, a workaround or a feature flag
+      keywords: [option, fix, workaround, feature flag, rollback, hotfix, delay, partial]
+    - id: decision
+      text: how the decision is made and documented
+      keywords: [decision, decide, together, document, trade-off, tradeoff, accountab]
+
+- id: gen-019
+  type: situational
+  roles: [any]
+  competencies: [adaptability, teamwork]
+  text: You join a new team and the codebase or processes are very different from what you're used to. How do you get up to speed?
+  rubric_points:
+    - id: learn
+      text: actively learning from docs, code and people
+      keywords: [documentation, read, ask, pair, mentor, onboarding, questions, shadow]
+    - id: small_wins
+      text: starting with small contributions
+      keywords: [small, first task, bug, starter, quick win, contribute]
+    - id: openness
+      text: respecting existing practices before suggesting changes
+      keywords: [understand why, respect, before changing, open, observe, context]
+
+- id: gen-020
+  type: behavioral
+  roles: [any]
+  seniority: [intern, junior]
+  competencies: [ownership, adaptability]
+  text: Tell me about a university, personal or volunteer project you're proud of. What was your role?
+  rubric_points: *star
+
+- id: gen-021
+  type: behavioral
+  roles: [any]
+  seniority: [intern, junior]
+  competencies: [adaptability, communication]
+  text: Tell me about a time you were stuck on a task and needed help. How did you decide when to ask?
+  rubric_points: *star
+
+- id: gen-022
+  type: behavioral
+  roles: [any]
+  seniority: [intern, junior]
+  competencies: [teamwork, communication]
+  text: Describe a group project where team members had very different skills or working styles. How did you make it work?
+  rubric_points: *star
+
+- id: gen-023
+  type: behavioral
+  roles: [any]
+  seniority: [senior, lead]
+  competencies: [leadership, adaptability]
+  text: Tell me about a time you led a team through a significant change or a difficult period.
+  rubric_points: *star
+
+- id: gen-024
+  type: behavioral
+  roles: [any]
+  seniority: [senior, lead]
+  competencies: [ownership, problem_solving]
+  text: Describe an important decision you had to make with incomplete information. How did you decide, and how did it turn out?
+  rubric_points: *star
+
+- id: gen-025
+  type: behavioral
+  roles: [any]
+  seniority: [senior, lead]
+  competencies: [leadership, communication]
+  text: Tell me about a time you had to give difficult feedback to someone or address a team member's underperformance.
+  rubric_points: *star
+
+- id: gen-026
+  type: behavioral
+  roles: [product_manager]
+  competencies: [product_thinking, ownership]
+  text: Tell me about a product or feature you launched. How did you decide what to build, and how did you know it worked?
+  rubric_points: *star
+
+- id: gen-027
+  type: behavioral
+  roles: [product_manager, data_analyst]
+  competencies: [stakeholder_management, communication]
+  text: Tell me about a time you said no to a request from a stakeholder or customer. How did you handle it?
+  rubric_points: *star
+
+- id: gen-028
+  type: behavioral
+  roles: [frontend_engineer, backend_engineer]
+  competencies: [teamwork, communication]
+  text: Tell me about a time you pushed back on a design or requirement because of usability, performance or technical constraints.
+  rubric_points: *star
+
+- id: gen-029
+  type: situational
+  roles: [any]
+  competencies: [communication, ownership]
+  text: Your manager asks you to take on an extra project while your current work is already behind schedule. What do you do?
+  rubric_points:
+    - id: understand
+      text: understanding the priority and urgency of the new project
+      keywords: [understand, priorit, urgent, why, importance, ask]
+    - id: honest_capacity
+      text: being honest about your current workload and capacity
+      keywords: [honest, capacity, workload, behind, transparen, realistic]
+    - id: tradeoffs
+      text: proposing trade-offs such as pausing, delegating or moving deadlines
+      keywords: [trade-off, tradeoff, pause, delegat, deadline, reschedul, option, drop]
+    - id: agree
+      text: agreeing clearly on what comes first and following up
+      keywords: [agree, confirm, clear, follow up, follow-up, written, check in]
+
+- id: gen-030
+  type: situational
+  roles: [any]
+  seniority: [senior, lead]
+  competencies: [stakeholder_management, leadership]
+  text: Two teams depend on your team's work and both need it this month, but you can only deliver one. How do you decide?
+  rubric_points:
+    - id: impact
+      text: understanding the impact and deadlines behind each request
+      keywords: [impact, deadline, business, cost of delay, customer, revenue, understand]
+    - id: criteria
+      text: deciding with clear, shared criteria
+      keywords: [criteria, goal, priorit, data, objective, strategy, framework]
+    - id: involve
+      text: involving the teams, or leadership if needed, in the decision
+      keywords: [involve, together, both teams, meeting, escalat, leadership, align]
+    - id: communicate
+      text: communicating the decision and helping the other team plan around it
+      keywords: [communicat, explain, workaround, alternative, plan, timeline, transparen]
+
+- id: gen-031
+  type: situational
+  roles: [any]
+  seniority: [intern, junior]
+  competencies: [ownership, communication]
+  text: You have been working on a task for two days and realise you misunderstood what was asked. What do you do?
+  rubric_points:
+    - id: tell
+      text: telling the person who asked straight away
+      keywords: [tell, straight away, immediately, right away, inform, let them know, message]
+    - id: clarify
+      text: clarifying what is actually needed
+      keywords: [clarif, confirm, ask, requirement, expectation, understand]
+    - id: salvage
+      text: checking what work can be reused and re-planning
+      keywords: [reuse, salvage, plan, estimate, new deadline, adjust]
+    - id: prevent
+      text: how you would check your understanding earlier next time
+      keywords: [next time, summar, repeat back, check early, write down, learn]
+
+- id: gen-032
+  type: situational
+  roles: [any]
+  competencies: [communication, stakeholder_management]
+  text: A frustrated user or client contacts you about a problem your team caused. How do you handle the conversation?
+  rubric_points:
+    - id: listen
+      text: listening and acknowledging their frustration
+      keywords: [listen, acknowledg, understand, empath, frustrat, calm]
+    - id: ownership
+      text: taking responsibility without blaming others
+      keywords: [apolog, responsib, own, sorry, no excuses, not blame]
+    - id: facts
+      text: getting the facts and explaining what happens next
+      keywords: [details, facts, investigat, next step, explain, timeline]
+    - id: follow_through
+      text: following through and updating them until it is resolved
+      keywords: [follow up, follow-up, update, resolve, check back, keep them informed]

@@ -1,0 +1,247 @@
+# Data analyst questions. Schema: app/questions/bank.py
+
+- id: da-001
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge]
+  skills: [SQL]
+  text: Explain the difference between an INNER JOIN and a LEFT JOIN, with an example.
+  reference_answer: >-
+    An INNER JOIN returns only rows that have a match in both tables. A LEFT JOIN returns
+    every row from the left table, plus matching columns from the right table, and fills
+    those columns with NULL where there's no match. For example, joining customers to
+    orders: INNER JOIN lists only customers who ordered, while LEFT JOIN lists all customers,
+    with NULL order columns for those who never ordered, which is useful for finding them
+    with WHERE orders.id IS NULL.
+  rubric_points:
+    - id: inner
+      text: what an INNER JOIN returns
+      keywords: [only matching, both tables, match in both, intersection]
+    - id: left
+      text: what a LEFT JOIN returns, including the NULLs
+      keywords: [all rows, every row, left table, "null"]
+    - id: example
+      text: a concrete example
+      keywords: [example, customer, order, e.g., for instance]
+
+- id: da-002
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge]
+  skills: [SQL]
+  text: What is the difference between WHERE and HAVING in SQL?
+  reference_answer: >-
+    WHERE filters individual rows before grouping and aggregation happen, so it can't use
+    aggregate functions. HAVING filters groups after GROUP BY, so it can use aggregates
+    such as COUNT or SUM. For example, WHERE country = 'DE' keeps only German orders, and
+    HAVING COUNT(*) > 10 then keeps only customers with more than ten of them. Filtering
+    rows in WHERE when possible is also more efficient.
+  rubric_points:
+    - id: where
+      text: that WHERE filters rows before grouping
+      keywords: [before, rows, individual row]
+    - id: having
+      text: that HAVING filters groups after aggregation
+      keywords: [after, group by, groups, aggregat]
+    - id: example
+      text: an example using an aggregate such as COUNT or SUM
+      keywords: [count, sum, avg, example]
+
+- id: da-003
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge, problem_solving]
+  skills: [Data Cleaning, Pandas]
+  text: You receive a dataset with missing values, duplicates and inconsistent formats. How do you clean it?
+  reference_answer: >-
+    First profile the data: row counts, types, missing values per column, value ranges and
+    duplicates. Then decide per column based on why data is missing: drop rows or columns
+    when little is lost, impute with a median, mode or a flag when that's justified, or
+    leave as missing if the absence is meaningful. Remove exact duplicates and investigate
+    near-duplicates. Standardise formats such as dates, units, text case and category
+    spellings. Validate the result against expectations, and document every step, ideally
+    in a reproducible script rather than manual edits.
+  rubric_points:
+    - id: profile
+      text: profiling the data before changing it
+      keywords: [profil, explore, describe, count, inspect, understand]
+    - id: missing
+      text: handling missing values deliberately
+      keywords: [missing, "null", impute, imputation, drop, median, fill]
+    - id: duplicates_formats
+      text: removing duplicates and standardising formats
+      keywords: [duplicate, standardi, format, date, consistent, case]
+    - id: document
+      text: validating and documenting the cleaning steps
+      keywords: [document, reproducib, script, validat, check]
+
+- id: da-004
+  type: technical
+  roles: [data_analyst, data_scientist, product_manager]
+  competencies: [technical_knowledge, problem_solving]
+  skills: [A/B Testing, Statistics]
+  text: How would you design and analyse an A/B test for a new checkout button?
+  reference_answer: >-
+    Define a clear hypothesis and one primary metric, such as checkout conversion rate, plus
+    guardrail metrics like revenue per user. Randomly assign users, not page views, to
+    control and variant, and calculate the sample size needed to detect the smallest
+    effect worth acting on, so the test runs long enough, ideally full weeks. Avoid
+    stopping early when results look good. Analyse with an appropriate test, such as a
+    two-proportion z-test, report the effect size with a confidence interval, check for
+    problems like sample ratio mismatch, and then make the decision.
+  rubric_points:
+    - id: hypothesis
+      text: a hypothesis and a primary success metric
+      keywords: [hypothes, metric, conversion, kpi, success]
+    - id: randomisation
+      text: random assignment of users to groups
+      keywords: [random, control, variant, treatment, split]
+    - id: sample_size
+      text: sample size, test duration and not stopping early
+      keywords: [sample size, power, duration, peek, stopping early, minimum detectable]
+    - id: analysis
+      text: statistical analysis and how the decision is made
+      keywords: [significan, p-value, p value, confidence interval, z-test, t-test, effect size]
+
+- id: da-005
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Statistics]
+  text: What is the difference between correlation and causation? Give an example.
+  reference_answer: >-
+    Correlation means two variables move together; causation means changing one actually
+    changes the other. Correlation can come from a confounding variable that drives both,
+    from reverse causation, or from chance. For example, ice-cream sales and drowning
+    incidents are correlated because hot weather increases both. To establish causation you
+    need a randomised experiment such as an A/B test, or careful causal methods that control
+    for confounders.
+  rubric_points:
+    - id: definitions
+      text: the difference between the two ideas
+      keywords: [move together, relationship, cause, causes, causal]
+    - id: confounder
+      text: confounding variables and other non-causal explanations
+      keywords: [confound, third variable, lurking, reverse causation, coincidence, chance]
+    - id: example
+      text: a concrete example
+      keywords: [example, ice cream, for instance, e.g.]
+    - id: establish
+      text: how causation can be established
+      keywords: [experiment, randomi, a/b test, control group, rct]
+
+- id: da-006
+  type: problem_solving
+  roles: [data_analyst, product_manager]
+  competencies: [problem_solving, stakeholder_management]
+  skills: [Product Analytics]
+  text: Daily active users dropped 15% yesterday. How would you investigate?
+  reference_answer: >-
+    First check the data is right: tracking or pipeline failures, a delayed load, or a
+    changed metric definition often cause sudden drops. Compare against the usual pattern,
+    such as the same weekday last week, holidays or seasonality. Then segment the drop by
+    platform, app version, country, acquisition channel and new versus returning users to
+    find where it is concentrated. Line it up with recent releases, outages, marketing
+    changes or external events. Share an initial finding quickly with stakeholders and keep
+    updating as you confirm the cause.
+  rubric_points:
+    - id: data_quality
+      text: ruling out tracking or data pipeline problems first
+      keywords: [tracking, pipeline, data issue, logging, instrumentation, broken, bug]
+    - id: context
+      text: comparing with normal patterns and seasonality
+      keywords: [seasonal, weekday, holiday, last week, trend, baseline]
+    - id: segment
+      text: segmenting to find where the drop is concentrated
+      keywords: [segment, platform, country, version, device, channel, breakdown]
+    - id: causes_comms
+      text: checking recent changes and communicating findings
+      keywords: [release, deploy, outage, marketing, stakeholder, communicat, update]
+
+- id: da-007
+  type: technical
+  roles: [data_analyst]
+  competencies: [communication, technical_knowledge]
+  skills: [Data Visualization, Tableau, Power BI]
+  text: How do you choose the right chart for your data, and what makes a dashboard effective?
+  reference_answer: >-
+    Choose by the question: line charts for trends over time, bar charts for comparing
+    categories, histograms for distributions, scatter plots for relationships between two
+    numbers, and tables when exact values matter. Avoid pie charts with many slices and 3D
+    effects. An effective dashboard is built for a specific audience and decision, shows a
+    few key metrics prominently with context such as targets or prior periods, labels
+    clearly, uses colour sparingly and consistently, and is accurate and fast to load.
+  rubric_points:
+    - id: chart_choice
+      text: matching chart types to the question being answered
+      keywords: [line chart, bar chart, histogram, scatter, trend, comparison, distribution]
+    - id: audience
+      text: designing for a specific audience and decision
+      keywords: [audience, stakeholder, decision, purpose, user]
+    - id: clarity
+      text: clarity choices such as focus, labels, colour and context
+      keywords: [label, colour, color, clutter, simple, context, target, key metric]
+
+- id: da-008
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge]
+  skills: [SQL]
+  text: What are window functions in SQL? Give an example of when you would use one.
+  reference_answer: >-
+    Window functions compute a value for each row using a set of related rows (the window)
+    without collapsing them the way GROUP BY does. They use OVER with optional PARTITION BY
+    and ORDER BY. Examples: ROW_NUMBER() to pick each customer's latest order, a running
+    total with SUM(amount) OVER (ORDER BY date), or comparing each month with the previous
+    one using LAG(). They avoid complicated self-joins and subqueries.
+  rubric_points:
+    - id: definition
+      text: what a window function does without collapsing rows
+      keywords: [each row, without collaps, over, window, related rows]
+    - id: syntax
+      text: PARTITION BY and ORDER BY in the OVER clause
+      keywords: [partition by, order by, over (]
+    - id: example
+      text: a concrete use such as ranking, running totals or LAG
+      keywords: [row_number, rank, running total, lag, lead, moving average, cumulative]
+
+- id: da-009
+  type: technical
+  roles: [data_analyst, data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Statistics]
+  text: When would you report the median instead of the mean?
+  reference_answer: >-
+    The mean is sensitive to outliers and skewed distributions, while the median, the middle
+    value, isn't. For skewed data such as income, house prices, session length or order
+    values, a few very large values pull the mean up and make it unrepresentative of a
+    typical case, so the median is better. For roughly symmetric data without extreme
+    outliers, the mean is fine and uses all the information. It often helps to report
+    both, with a measure of spread such as percentiles.
+  rubric_points:
+    - id: outliers
+      text: that the mean is sensitive to outliers and skew
+      keywords: [outlier, skew, extreme, sensitive]
+    - id: example
+      text: an example of skewed data
+      keywords: [income, salary, price, example, long tail, revenue]
+    - id: when_mean
+      text: when the mean is still appropriate, or reporting both
+      keywords: [symmetric, normal distribution, both, spread, percentile]
+
+- id: da-010
+  type: situational
+  roles: [data_analyst, data_scientist]
+  competencies: [communication, stakeholder_management]
+  skills: []
+  text: A manager asks you for "a quick number" that you think will be misleading without context. What do you do?
+  rubric_points:
+    - id: clarify
+      text: clarifying the decision the number is for
+      keywords: [clarify, ask, understand, decision, purpose, why]
+    - id: provide_with_context
+      text: providing the number together with the context or caveats it needs
+      keywords: [context, caveat, explain, limitation, assumption, range]
+    - id: alternative
+      text: suggesting a more useful metric or a follow-up
+      keywords: [suggest, alternative, better metric, propose, follow up, follow-up]

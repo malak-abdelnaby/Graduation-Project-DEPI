@@ -1,0 +1,18 @@
+# Files that must never be copied into the image (secrets, caches, local data).
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+Dockerfile
+.dockerignore
+
+# ML: the embedding model is baked into the image; downloaded datasets never are.
+ml/data/
+ml/__pycache__/

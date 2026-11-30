@@ -1,0 +1,4 @@
+# Platform v2 runtime dependencies (installed in their own Docker layer, so changing them
+# doesn't reinstall PyTorch). See docs/decisions/0009-0010 and docs/LICENSING.md.
+faster-whisper==1.2.1  # MIT: speech-to-text (CTranslate2 + PyAV)
+httpx==0.28.1  # BSD-3: Ollama and job-provider HTTP clients

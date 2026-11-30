@@ -1,0 +1,371 @@
+# Backend engineering questions. Schema: app/questions/bank.py
+# Reference answers are concise model answers written for Intervo: correct, but not the
+# only correct answer. Rubric keywords are lower-case.
+
+- id: be-001
+  type: technical
+  roles: [backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [PostgreSQL, SQL, Database Design]
+  text: What is a database index, and what are the trade-offs of adding one?
+  reference_answer: >-
+    An index is an extra data structure, usually a B-tree, that keeps a column's values in
+    sorted order with pointers to the rows, so the database can find matching rows without
+    scanning the whole table. It makes reads with filters, joins and sorting on that column
+    much faster. The costs are extra storage and slower writes, because every insert, update
+    and delete must also update the index. Indexes help most on selective columns that are
+    queried often, and too many indexes on a write-heavy table can hurt performance.
+  rubric_points:
+    - id: purpose
+      text: how an index speeds up lookups compared with scanning the whole table
+      keywords: [faster, full table scan, scan, lookup, b-tree, btree, sorted]
+    - id: write_cost
+      text: the cost an index adds to inserts, updates and deletes
+      keywords: [slower writes, write, insert, update, overhead, maintain]
+    - id: storage
+      text: the extra storage an index uses
+      keywords: [storage, space, disk, memory]
+    - id: when_to_use
+      text: when an index is worth adding and when it isn't
+      keywords: [selective, cardinality, frequently queried, where clause, too many indexes, read-heavy, write-heavy]
+
+- id: be-002
+  type: technical
+  roles: [backend_engineer, data_analyst]
+  competencies: [technical_knowledge]
+  skills: [SQL, PostgreSQL]
+  text: Explain what a database transaction is and what the ACID properties mean.
+  reference_answer: >-
+    A transaction groups several database operations into one unit that either fully
+    succeeds or fully fails. ACID describes its guarantees. Atomicity means all-or-nothing:
+    if anything fails, everything is rolled back. Consistency means the data moves from one
+    valid state to another and constraints still hold. Isolation means concurrent
+    transactions don't see each other's half-finished work, depending on the isolation
+    level. Durability means that once committed, the change survives crashes.
+  rubric_points:
+    - id: unit
+      text: the idea of a transaction as an all-or-nothing unit of work
+      keywords: [all or nothing, all-or-nothing, unit, rollback, roll back, commit]
+    - id: atomicity_consistency
+      text: what atomicity and consistency guarantee
+      keywords: [atomic, consisten, constraint, valid state]
+    - id: isolation
+      text: what isolation means for concurrent transactions
+      keywords: [isolation, concurrent, isolation level, dirty read, serializable]
+    - id: durability
+      text: what durability guarantees after a commit
+      keywords: [durab, crash, persist, survive]
+
+- id: be-003
+  type: technical
+  roles: [backend_engineer, frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [REST APIs]
+  text: What makes an API RESTful? Explain how you would design the endpoints for a simple blog with posts and comments.
+  reference_answer: >-
+    A RESTful API models the domain as resources identified by URLs and uses standard HTTP
+    methods on them: GET to read, POST to create, PUT or PATCH to update and DELETE to
+    remove. It is stateless, so each request carries everything needed, and it uses status
+    codes such as 200, 201, 404 and 422 to communicate results. For a blog: GET /posts and
+    POST /posts, GET, PATCH and DELETE /posts/{id}, and nested comments at
+    /posts/{id}/comments, with pagination on list endpoints.
+  rubric_points:
+    - id: resources
+      text: resources identified by URLs (nouns rather than verbs)
+      keywords: [resource, noun, /posts, url, uri, endpoint]
+    - id: methods
+      text: how HTTP methods map to operations
+      keywords: [get, post, put, patch, delete]
+    - id: status_codes
+      text: the role of HTTP status codes
+      keywords: [status code, "200", "201", "404", "400", "422", "500"]
+    - id: stateless
+      text: statelessness
+      keywords: [stateless, no session state, each request]
+
+- id: be-004
+  type: technical
+  roles: [backend_engineer]
+  seniority: [junior, mid, senior, lead]
+  competencies: [technical_knowledge, system_design]
+  skills: [Caching, Redis]
+  text: When would you add a cache to a backend service, and what problems can caching introduce?
+  reference_answer: >-
+    A cache stores the results of expensive or frequent operations, such as database queries
+    or external API calls, in fast storage like memory or Redis, so repeated requests are
+    served quickly and load on the source drops. It fits read-heavy data that changes rarely
+    or can tolerate being slightly stale. The main problems are stale data and cache
+    invalidation, choosing expiry times (TTL), extra complexity and memory cost, and a
+    "thundering herd" when many requests miss at once after an entry expires.
+  rubric_points:
+    - id: when
+      text: which situations benefit from caching
+      keywords: [read-heavy, frequent, expensive, slow, latency, reduce load]
+    - id: invalidation
+      text: stale data and cache invalidation
+      keywords: [stale, invalidat, out of date, consistency]
+    - id: ttl
+      text: how entries expire or get evicted
+      keywords: [ttl, expire, expiry, eviction, lru, time to live]
+    - id: risks
+      text: other risks such as memory cost or a thundering herd
+      keywords: [memory, thundering herd, stampede, complexity, cold cache]
+
+- id: be-005
+  type: technical
+  roles: [backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Authentication, Web Security]
+  text: What is the difference between authentication and authorization, and how would you store user passwords safely?
+  reference_answer: >-
+    Authentication verifies who a user is, for example by checking a password. Authorization
+    decides what an authenticated user is allowed to do, such as only editing their own
+    data, and must be enforced on the server for every request. Passwords should never be
+    stored in plain text or with fast hashes like MD5 or SHA-256. Use a slow, salted
+    password-hashing function such as argon2, bcrypt or scrypt, so stolen hashes are
+    expensive to crack.
+  rubric_points:
+    - id: authn
+      text: what authentication means
+      keywords: [who you are, identity, verify, log in, login, credentials]
+    - id: authz
+      text: what authorization means and where it must be enforced
+      keywords: [permission, allowed, access control, role, server-side, what you can do]
+    - id: hashing
+      text: why passwords must be hashed with a slow, salted algorithm
+      keywords: [hash, salt, bcrypt, argon2, scrypt, pbkdf2]
+    - id: not_plaintext
+      text: why plain text or fast hashes are unsafe
+      keywords: [plain text, plaintext, md5, sha, fast hash, crack, brute force]
+
+- id: be-006
+  type: technical
+  roles: [backend_engineer]
+  seniority: [mid, senior, lead]
+  competencies: [system_design, technical_knowledge]
+  skills: [System Design, Distributed Systems]
+  text: How would you design a URL-shortening service like bit.ly? Walk through the main components.
+  reference_answer: >-
+    Clients call an API to create a short code for a long URL and to resolve a code. Codes
+    can come from a base-62 encoding of a unique ID or from a random string checked for
+    collisions. Mappings live in a database keyed by code. Reads far outnumber writes, so a
+    cache such as Redis in front of the database keeps redirects fast. Redirects use HTTP
+    301 or 302. The service scales horizontally behind a load balancer, with database
+    replication, and adds rate limiting against abuse and optional analytics events.
+  rubric_points:
+    - id: code_generation
+      text: how short codes are generated and how collisions are avoided
+      keywords: [base62, base 62, hash, collision, unique id, random]
+    - id: storage
+      text: how the mappings are stored
+      keywords: [database, key-value, table, store, nosql]
+    - id: read_heavy
+      text: how reads are kept fast at scale (caching, redirects)
+      keywords: [cache, redis, read-heavy, "301", "302", redirect]
+    - id: scaling
+      text: scaling and reliability (load balancing, replication, rate limiting)
+      keywords: [load balancer, scale, horizontal, replica, replication, rate limit, shard]
+
+- id: be-007
+  type: technical
+  roles: [backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Concurrency]
+  text: What is a race condition? Give an example and explain how you would prevent it.
+  reference_answer: >-
+    A race condition happens when the result depends on the timing of concurrent operations
+    that touch shared data. For example, two requests read a stock count of 1, both decide
+    an item is available, and both sell it. It can be prevented by making the operation
+    atomic: database transactions with row locks (SELECT ... FOR UPDATE), an atomic update
+    such as "UPDATE ... SET stock = stock - 1 WHERE stock > 0", optimistic locking with a
+    version column, or mutexes and locks in application code.
+  rubric_points:
+    - id: definition
+      text: what a race condition is (timing of concurrent access to shared state)
+      keywords: [concurren, at the same time, timing, shared, simultaneous, parallel]
+    - id: example
+      text: a concrete example
+      keywords: [example, counter, stock, balance, two requests, double]
+    - id: prevention
+      text: ways to prevent it, such as locks, transactions or atomic operations
+      keywords: [lock, mutex, atomic, transaction, for update, optimistic, version]
+
+- id: be-008
+  type: technical
+  roles: [backend_engineer, frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Unit Testing, Integration Testing]
+  text: What is the difference between unit tests and integration tests, and how do you decide what to test?
+  reference_answer: >-
+    Unit tests check one small piece, such as a function or class, in isolation. They are
+    fast and pinpoint failures, often with mocks for dependencies. Integration tests check
+    that several parts work together, such as an API endpoint with a real database. They
+    are slower but catch problems in the wiring. A healthy mix has many unit tests and fewer
+    integration and end-to-end tests (the test pyramid). Focus on business logic,
+    edge cases, error handling and previously broken behaviour, rather than chasing a
+    coverage number.
+  rubric_points:
+    - id: unit
+      text: what unit tests check and why they're fast
+      keywords: [isolation, single function, small, fast, mock]
+    - id: integration
+      text: what integration tests check
+      keywords: [together, database, components, real, end-to-end, wiring]
+    - id: strategy
+      text: how you decide what to test
+      keywords: [edge case, business logic, pyramid, critical, regression, coverage, risk]
+
+- id: be-009
+  type: technical
+  roles: [backend_engineer]
+  seniority: [junior, mid, senior, lead]
+  competencies: [technical_knowledge, system_design]
+  skills: [Message Queues, Microservices]
+  text: Why would you use a message queue between two services instead of a direct HTTP call?
+  reference_answer: >-
+    A message queue decouples a producer from a consumer: the producer publishes a message
+    and continues, and the consumer processes it when it can. This absorbs traffic spikes,
+    lets slow work happen in the background, and keeps the system working if the consumer
+    is briefly down, because messages wait in the queue. The trade-offs are eventual
+    consistency, more infrastructure to run, handling retries and duplicate messages
+    (consumers should be idempotent), and harder debugging than a simple synchronous call.
+  rubric_points:
+    - id: decoupling
+      text: how a queue decouples producer and consumer (asynchronous processing)
+      keywords: [decoupl, asynchronous, async, background, producer, consumer]
+    - id: resilience
+      text: buffering spikes and surviving consumer downtime
+      keywords: [spike, buffer, peak, down, resilien, retry later, load]
+    - id: tradeoffs
+      text: trade-offs such as eventual consistency, duplicates and idempotency
+      keywords: [eventual consistency, duplicate, idempoten, at least once, complexity, ordering]
+
+- id: be-010
+  type: problem_solving
+  roles: [backend_engineer]
+  competencies: [problem_solving, ownership]
+  skills: [Debugging, Monitoring]
+  text: An API endpoint that used to respond in 100 ms now takes 3 seconds in production. How would you investigate?
+  reference_answer: >-
+    First confirm and scope the problem with metrics and logs: when it started, whether all
+    requests or only some are slow, and whether it lines up with a deployment, a traffic
+    change or data growth. Then narrow down where the time goes with tracing or timing
+    logs: database queries, external calls or application code. Common causes are a missing
+    index or a query that grew with the data, N+1 queries, a slow dependency, or resource
+    exhaustion. Reproduce, fix, verify with metrics, and add monitoring or a test so it
+    doesn't come back.
+  rubric_points:
+    - id: scope
+      text: scoping the problem with metrics and logs, and checking recent changes
+      keywords: [metrics, logs, monitoring, deploy, when did, recent change, dashboard]
+    - id: isolate
+      text: finding where the time is spent
+      keywords: [trace, tracing, profil, timing, bottleneck, slow query, query plan, explain]
+    - id: causes
+      text: likely causes such as missing indexes, N+1 queries or slow dependencies
+      keywords: [index, n+1, external, dependency, lock, memory, cpu, data growth]
+    - id: prevent
+      text: verifying the fix and preventing recurrence
+      keywords: [verify, alert, test, prevent, postmortem, monitor]
+
+- id: be-011
+  type: technical
+  roles: [backend_engineer, frontend_engineer, data_scientist]
+  seniority: [intern, junior, mid]
+  competencies: [technical_knowledge]
+  skills: [Data Structures, Algorithms]
+  text: What is the difference between an array and a hash map, and when would you choose each?
+  reference_answer: >-
+    An array stores elements in order at numbered positions. Reading by index is O(1), but
+    finding a value means scanning, which is O(n), and inserting in the middle shifts
+    elements. A hash map stores key-value pairs and uses a hash function to find a key's
+    bucket, so lookups, inserts and deletes are O(1) on average, but it has no meaningful
+    order and uses more memory. Use an array for ordered sequences and index access; use a
+    hash map for fast lookup by key, counting or de-duplication.
+  rubric_points:
+    - id: array
+      text: how arrays work and their time complexity
+      keywords: [index, order, contiguous, o(n), o(1), scan]
+    - id: hashmap
+      text: how hash maps work and their average lookup time
+      keywords: [hash, key, bucket, o(1), constant time, dictionary]
+    - id: choice
+      text: when to choose each one
+      keywords: [when, choose, use case, lookup, ordered, counting, duplicate]
+
+- id: be-012
+  type: technical
+  roles: [backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Docker]
+  text: What problem does Docker solve, and what is the difference between an image and a container?
+  reference_answer: >-
+    Docker packages an application with its runtime, libraries and configuration so it runs
+    the same way on any machine, which avoids "works on my machine" problems and makes
+    deployment repeatable. An image is a read-only template built from a Dockerfile in
+    layers. A container is a running instance of an image with its own isolated process
+    space and filesystem. Data that must survive a container being recreated belongs in a
+    volume.
+  rubric_points:
+    - id: problem
+      text: the problem Docker solves (consistent, portable environments)
+      keywords: [works on my machine, consistent, portable, dependencies, environment, reproducible]
+    - id: image
+      text: what an image is
+      keywords: [image, template, dockerfile, layer, read-only, blueprint]
+    - id: container
+      text: what a container is
+      keywords: [container, running instance, isolated, process]
+    - id: persistence
+      text: how data persists beyond a container (volumes)
+      keywords: [volume, persist, stateless, data]
+
+- id: be-013
+  type: technical
+  roles: [backend_engineer]
+  seniority: [mid, senior, lead]
+  competencies: [system_design, technical_knowledge]
+  skills: [Database Design, PostgreSQL, NoSQL]
+  text: How would you choose between a relational database and a NoSQL database for a new service?
+  reference_answer: >-
+    Start from the data and access patterns. Relational databases such as PostgreSQL suit
+    structured data with relationships, need joins and strong consistency with ACID
+    transactions, and enforce a schema and constraints. NoSQL stores such as document,
+    key-value or wide-column databases suit flexible or nested data, very high write volume,
+    simple access by key, and horizontal scaling, often with weaker consistency guarantees.
+    Without a clear reason, a relational database is a safe default, and team familiarity
+    and operational cost matter too.
+  rubric_points:
+    - id: relational
+      text: what relational databases are good at
+      keywords: [relation, join, schema, acid, transaction, consistency, sql]
+    - id: nosql
+      text: what NoSQL databases are good at
+      keywords: [flexible, document, key-value, scale, horizontal, schemaless, write volume]
+    - id: decision
+      text: how access patterns and requirements drive the choice
+      keywords: [access pattern, query, requirement, trade-off, tradeoff, default, team]
+
+- id: be-014
+  type: technical
+  roles: [backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Web Security, SQL]
+  text: What is SQL injection, and how do you prevent it?
+  reference_answer: >-
+    SQL injection happens when user input is concatenated into a SQL query, so an attacker
+    can change the query's meaning, for example by entering ' OR 1=1 -- to bypass a login,
+    or by reading and deleting data. The main defence is to never build SQL strings from
+    input, and to use parameterised queries or prepared statements, usually through an ORM,
+    so input is always treated as data. Extra layers are input validation, least-privilege
+    database accounts and not exposing raw database errors.
+  rubric_points:
+    - id: cause
+      text: how injection happens (input mixed into query text)
+      keywords: [concatenat, user input, string, malicious, attacker, or 1=1]
+    - id: parameterised
+      text: parameterised queries or prepared statements
+      keywords: [parameteri, prepared statement, placeholder, bind, orm]
+    - id: defence_in_depth
+      text: extra defensive layers
+      keywords: [validat, least privilege, permission, error message, escape, sanitiz]

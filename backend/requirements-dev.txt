@@ -1,0 +1,8 @@
+# Development and test tools. Installed only in the "test" Docker stage, never in production.
+-r requirements-ml.txt
+pytest==9.1.1
+pytest-cov==7.1.0
+httpx2==2.13.1
+ruff==0.17.1
+mypy==2.4.0
+types-PyYAML==6.0.12.20260906

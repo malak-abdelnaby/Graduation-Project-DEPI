@@ -1,0 +1,74 @@
+# Predefined target roles. A candidate can pick one instead of pasting a job description.
+# Skills must exist in app/nlp/data/skills.yaml and competencies in
+# app/questions/competencies.py; a test checks this.
+
+- key: backend_engineer
+  title: Software Engineer (Backend)
+  summary: Builds and runs the server side of web products, including APIs, databases and infrastructure.
+  required_skills: [Python, SQL, REST APIs, PostgreSQL, Git, Unit Testing, Database Design, Data Structures]
+  preferred_skills: [Docker, AWS, Caching, Message Queues, CI/CD, System Design, Linux, Authentication]
+  competencies: [technical_knowledge, problem_solving, system_design, teamwork, ownership, communication]
+  responsibilities:
+    - Design, build and maintain APIs and backend services
+    - Model data and write efficient database queries
+    - Write automated tests and review teammates' code
+    - Investigate and fix production issues
+
+- key: frontend_engineer
+  title: Software Engineer (Frontend)
+  summary: Builds the parts of web products that users see and interact with.
+  required_skills: [JavaScript, TypeScript, React, HTML, CSS, Git, Responsive Design, Unit Testing]
+  preferred_skills: [Next.js, Web Accessibility, Web Performance, REST APIs, Figma, End-to-End Testing, Redux]
+  competencies: [technical_knowledge, problem_solving, product_thinking, teamwork, communication, ownership]
+  responsibilities:
+    - Build accessible, responsive user interfaces
+    - Integrate frontend code with backend APIs
+    - Collaborate with designers on user experience
+    - Keep pages fast and reliable
+
+- key: data_analyst
+  title: Data Analyst
+  summary: Turns data into answers and recommendations for business decisions.
+  required_skills: [SQL, Excel, Data Visualization, Statistics, Data Cleaning]
+  preferred_skills: [Python, Pandas, Tableau, Power BI, A/B Testing, Looker, Product Analytics]
+  competencies: [technical_knowledge, problem_solving, communication, stakeholder_management, ownership]
+  responsibilities:
+    - Query, clean and analyse data from several sources
+    - Build dashboards and reports for stakeholders
+    - Present findings and recommendations clearly
+    - Define and monitor key business metrics
+
+- key: data_scientist
+  title: Data Scientist / ML Engineer
+  summary: Builds statistical and machine-learning models that solve product and business problems.
+  required_skills: [Python, Machine Learning, Statistics, SQL, Pandas, scikit-learn, Model Evaluation]
+  preferred_skills: [Deep Learning, PyTorch, TensorFlow, NLP, Feature Engineering, MLOps, A/B Testing, Apache Spark]
+  competencies: [technical_knowledge, problem_solving, system_design, communication, stakeholder_management]
+  responsibilities:
+    - Frame business problems as data and modelling problems
+    - Prepare data, engineer features and train models
+    - Evaluate models honestly and communicate their limitations
+    - Work with engineers to deploy and monitor models
+
+- key: product_manager
+  title: Product Manager
+  summary: Decides what a team builds and why, balancing user needs, business goals and constraints.
+  required_skills: [Prioritization, User Research, Product Roadmapping, Requirements Gathering, Product Analytics]
+  preferred_skills: [Agile, A/B Testing, SQL, Go-to-Market, UX Design, Jira]
+  competencies: [product_thinking, stakeholder_management, communication, leadership, problem_solving]
+  responsibilities:
+    - Understand user problems through research and data
+    - Define and prioritise the roadmap
+    - Write clear requirements with engineering and design
+    - Measure outcomes after launch
+
+- key: general
+  title: General / Graduate Role
+  summary: Entry-level or non-specialist roles where core professional skills matter most.
+  required_skills: []
+  preferred_skills: [Excel, Agile]
+  competencies: [communication, teamwork, problem_solving, adaptability, ownership]
+  responsibilities:
+    - Learn quickly and contribute to team goals
+    - Communicate clearly with colleagues and customers
+    - Solve problems and take initiative

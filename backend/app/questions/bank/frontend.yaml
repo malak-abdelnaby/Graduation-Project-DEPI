@@ -1,0 +1,471 @@
+# Frontend engineering questions. Schema: app/questions/bank.py
+
+- id: fe-001
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [JavaScript]
+  text: Explain the difference between let, const and var in JavaScript.
+  reference_answer: >-
+    var is function-scoped and hoisted with the value undefined, so it can be used before
+    its declaration and leaks out of blocks such as if or for. let and const are
+    block-scoped and sit in a "temporal dead zone" until declared, so using them early
+    throws an error. let can be reassigned; const cannot be reassigned, although an object
+    or array held in a const can still be mutated. Modern code uses const by default, let
+    when reassignment is needed, and avoids var.
+  rubric_points:
+    - id: scope
+      text: function scope versus block scope
+      keywords: [block scope, block-scoped, function scope, function-scoped, scope]
+    - id: hoisting
+      text: hoisting and the temporal dead zone
+      keywords: [hoist, temporal dead zone, tdz, before declaration, undefined]
+    - id: reassignment
+      text: reassignment rules, including that const objects can still be mutated
+      keywords: [reassign, mutate, immutable, cannot be changed, object]
+
+- id: fe-002
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [React]
+  text: What are React state and props, and what happens when state changes?
+  reference_answer: >-
+    Props are inputs passed from a parent component to a child. The child treats them as
+    read-only. State is data a component owns and changes over time, managed with hooks
+    like useState. When state is updated through its setter, React schedules a re-render of
+    that component and its children, computes the new output, and updates only the parts of
+    the DOM that changed. State updates are asynchronous and may be batched, so the new
+    value isn't available on the next line, and state must be replaced, not mutated.
+  rubric_points:
+    - id: props
+      text: what props are and that they're read-only
+      keywords: [parent, passed, read-only, read only, input, immutable]
+    - id: state
+      text: what state is and how it's managed
+      keywords: [usestate, owns, internal, local state, setter, setstate]
+    - id: rerender
+      text: what happens on a state change (re-render, DOM update)
+      keywords: [re-render, rerender, render again, virtual dom, reconcil, dom]
+    - id: immutability
+      text: why state shouldn't be mutated and updates are asynchronous
+      keywords: [mutat, immutab, asynchronous, batch, new object, copy]
+
+- id: fe-003
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [React]
+  text: What does the useEffect hook do, and what are common mistakes with it?
+  reference_answer: >-
+    useEffect runs side effects after React has rendered, such as fetching data, setting up
+    subscriptions or timers, or syncing with browser APIs. The dependency array controls
+    when it re-runs: on every render with no array, once with an empty array, or when listed
+    values change. It can return a cleanup function that runs before the next effect and
+    on unmount. Common mistakes are missing dependencies (stale values), infinite loops from
+    setting state that is also a dependency, forgetting cleanup, and using effects for
+    values that could simply be computed during render.
+  rubric_points:
+    - id: purpose
+      text: what side effects are and when the effect runs
+      keywords: [side effect, after render, fetch, subscription, timer]
+    - id: dependencies
+      text: how the dependency array controls re-running
+      keywords: [dependency, dependencies, empty array, re-run, rerun]
+    - id: cleanup
+      text: the cleanup function
+      keywords: [cleanup, clean up, unmount, unsubscribe, clear]
+    - id: mistakes
+      text: common mistakes such as infinite loops or stale values
+      keywords: [infinite loop, stale, missing dependency, unnecessary, derived]
+
+- id: fe-004
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge, product_thinking]
+  skills: [Web Accessibility, HTML]
+  text: How do you make a web page accessible to people who use keyboards or screen readers?
+  reference_answer: >-
+    Start with semantic HTML: real buttons, links, headings in order, lists, and labels
+    connected to form inputs, so assistive technology understands the page. Everything must
+    work with the keyboard, in a logical tab order, with a clearly visible focus indicator.
+    Images need meaningful alt text, colour contrast should meet WCAG AA, and information
+    must not rely on colour alone. ARIA attributes fill gaps for custom widgets but shouldn't
+    replace native elements. Test with keyboard-only use, a screen reader and automated
+    checkers.
+  rubric_points:
+    - id: semantics
+      text: semantic HTML and labelled form controls
+      keywords: [semantic, button, heading, label, landmark, native element]
+    - id: keyboard
+      text: keyboard navigation and visible focus
+      keywords: [keyboard, tab, focus]
+    - id: content
+      text: alt text, colour contrast and not relying on colour alone
+      keywords: [alt text, alt attribute, contrast, colour, color, wcag]
+    - id: testing
+      text: ARIA use and how you test accessibility
+      keywords: [aria, screen reader, lighthouse, axe, test]
+
+- id: fe-005
+  type: technical
+  roles: [frontend_engineer]
+  seniority: [junior, mid, senior, lead]
+  competencies: [technical_knowledge, problem_solving]
+  skills: [Web Performance]
+  text: A web page loads slowly on mobile phones. What would you check and how might you speed it up?
+  reference_answer: >-
+    Measure first with Lighthouse or the browser's performance tools and look at Core Web
+    Vitals such as Largest Contentful Paint. Typical fixes reduce what is downloaded: split
+    and lazy-load JavaScript, remove unused dependencies, compress and properly size images
+    in modern formats, and lazy-load images below the fold. Use caching and a CDN for
+    static assets, avoid render-blocking scripts and styles, and consider server-side
+    rendering for faster first paint. Then measure again on a throttled mobile network to
+    confirm the improvement.
+  rubric_points:
+    - id: measure
+      text: measuring first with tools and metrics
+      keywords: [lighthouse, measure, devtools, core web vitals, lcp, profil, metrics]
+    - id: javascript
+      text: reducing JavaScript (code splitting, lazy loading, bundle size)
+      keywords: [bundle, code splitting, lazy load, lazy-load, tree shaking, javascript size]
+    - id: assets
+      text: optimising images and other assets
+      keywords: [image, compress, webp, avif, resize, font]
+    - id: delivery
+      text: caching, CDNs and render-blocking resources
+      keywords: [cache, cdn, render-blocking, render blocking, server-side rendering, ssr, preload]
+
+- id: fe-006
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [CSS, Responsive Design]
+  text: How do you build a layout that works on both phones and large screens?
+  reference_answer: >-
+    Use a responsive, usually mobile-first approach: build the small-screen layout first,
+    then add media queries at breakpoints where the content needs more room. Use flexible
+    layout tools such as Flexbox for one-dimensional arrangements and CSS Grid for
+    two-dimensional ones, relative units like rem and percentages instead of fixed pixels,
+    and images that scale with max-width. Include the viewport meta tag, keep touch targets
+    large enough, and test on real devices or the browser's device emulation.
+  rubric_points:
+    - id: approach
+      text: a mobile-first or responsive approach with media queries
+      keywords: [mobile-first, mobile first, media quer, breakpoint]
+    - id: layout_tools
+      text: flexible layout tools such as Flexbox and Grid
+      keywords: [flexbox, flex, grid]
+    - id: units
+      text: relative units and scalable images
+      keywords: [rem, em, percent, relative unit, max-width, viewport]
+    - id: testing
+      text: testing on different devices
+      keywords: [test, device, emulat, touch target]
+
+- id: fe-007
+  type: technical
+  roles: [frontend_engineer, backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [JavaScript, REST APIs]
+  text: Explain how async and await work in JavaScript, and how you handle errors with them.
+  reference_answer: >-
+    async/await is syntax on top of Promises. An async function always returns a Promise,
+    and await pauses that function until the awaited Promise settles, without blocking the
+    main thread, because the rest of the program keeps running on the event loop. Errors
+    from a rejected Promise are thrown at the await, so they're handled with try/catch
+    (and finally for cleanup). Independent requests should be started together with
+    Promise.all rather than awaited one after another.
+  rubric_points:
+    - id: promises
+      text: how async/await relates to Promises
+      keywords: [promise, returns a promise, syntactic sugar, then]
+    - id: non_blocking
+      text: that awaiting doesn't block the main thread (event loop)
+      keywords: [non-blocking, not block, event loop, main thread, pause]
+    - id: errors
+      text: error handling with try/catch
+      keywords: [try, catch, reject, error handling, finally]
+    - id: parallel
+      text: running independent work in parallel
+      keywords: [promise.all, parallel, concurrent, at the same time]
+
+- id: fe-008
+  type: technical
+  roles: [frontend_engineer]
+  seniority: [mid, senior, lead]
+  competencies: [system_design, technical_knowledge]
+  skills: [React, Redux]
+  text: How do you decide where state should live in a large React application?
+  reference_answer: >-
+    Keep state as close as possible to where it's used: local component state by default,
+    lifted to the nearest common parent only when siblings need it. Truly global client
+    state, such as the logged-in user or theme, can use Context or a store like Redux or
+    Zustand. Server data is different from client state: a data-fetching library such as
+    React Query or SWR handles caching, refetching and loading states better than a global
+    store. URL state, such as filters and pagination, belongs in the URL so pages can be
+    shared and refreshed. Avoid duplicating the same data in several places.
+  rubric_points:
+    - id: local_first
+      text: keeping state local and lifting it only when needed
+      keywords: [local, lift, closest, colocat, component state]
+    - id: global
+      text: when to use Context or a global store
+      keywords: [context, redux, zustand, global, store]
+    - id: server_state
+      text: treating server data separately (caching libraries)
+      keywords: [server state, react query, tanstack, swr, cache, fetch]
+    - id: url_state
+      text: URL state and avoiding duplicated state
+      keywords: [url, query param, duplicat, single source of truth, derived]
+
+- id: fe-009
+  type: technical
+  roles: [frontend_engineer, backend_engineer]
+  competencies: [technical_knowledge]
+  skills: [Web Security]
+  text: What is cross-site scripting (XSS), and how do you protect a web application against it?
+  reference_answer: >-
+    XSS happens when an attacker gets their own script to run in another user's browser on
+    your site, for example by saving a comment containing a script tag that is later
+    rendered as HTML. The script can then steal data or act as the user. Protection: escape
+    or encode untrusted data when rendering (frameworks like React do this by default), avoid
+    dangerouslySetInnerHTML or sanitise with a library such as DOMPurify when HTML is
+    required, use a Content Security Policy, and keep session cookies HttpOnly so scripts
+    can't read them.
+  rubric_points:
+    - id: what
+      text: what XSS is and what an attacker can do with it
+      keywords: [inject, script, malicious, attacker, steal, another user]
+    - id: escaping
+      text: escaping or encoding untrusted output
+      keywords: [escap, encod, sanitiz, dompurify, untrusted]
+    - id: framework
+      text: framework defaults and dangerous APIs
+      keywords: [react escapes, dangerouslysetinnerhtml, innerhtml, by default]
+    - id: defence
+      text: extra defences like Content Security Policy and HttpOnly cookies
+      keywords: [content security policy, csp, httponly]
+
+- id: fe-010
+  type: problem_solving
+  roles: [frontend_engineer]
+  competencies: [problem_solving, product_thinking]
+  skills: [Debugging, React]
+  text: Users report that a form sometimes submits twice and creates duplicate orders. How would you find and fix the cause?
+  reference_answer: >-
+    Reproduce it first: double-clicks, slow networks (throttling in devtools), pressing
+    Enter and clicking together, or an effect that fires twice. Check the network tab and
+    server logs for duplicate requests. On the frontend, disable the submit button and show
+    a loading state while the request is in flight, and guard against re-entry. The robust
+    fix is on the backend: make the endpoint idempotent with an idempotency key or a unique
+    constraint, so a retried request doesn't create a second order. Add a test for it.
+  rubric_points:
+    - id: reproduce
+      text: reproducing the problem and checking the requests
+      keywords: [reproduc, network tab, throttl, double click, double-click, logs]
+    - id: frontend_guard
+      text: preventing repeat submits in the UI
+      keywords: [disable, loading state, spinner, in flight, debounce]
+    - id: backend_idempotency
+      text: making the server idempotent so duplicates can't be created
+      keywords: [idempoten, unique constraint, idempotency key, backend, server-side, deduplicat]
+
+- id: fe-011
+  type: technical
+  roles: [frontend_engineer]
+  seniority: [intern, junior]
+  competencies: [technical_knowledge]
+  skills: [HTML, CSS, JavaScript]
+  text: What happens between typing a website address into the browser and seeing the page?
+  reference_answer: >-
+    The browser looks up the domain's IP address through DNS, opens a TCP connection and,
+    for HTTPS, performs a TLS handshake. It sends an HTTP request and the server returns
+    the HTML. The browser parses the HTML into the DOM, requests linked CSS, JavaScript and
+    images, and builds the CSSOM from the styles. It then combines them into a render
+    tree, calculates layout and paints the pixels, while JavaScript can run and change the
+    page. Caching and CDNs can skip or shorten several of these steps.
+  rubric_points:
+    - id: network
+      text: DNS lookup, the connection and TLS
+      keywords: [dns, ip address, tcp, tls, handshake, connection]
+    - id: request
+      text: the HTTP request and response
+      keywords: [http request, request, response, server, status]
+    - id: rendering
+      text: parsing HTML and CSS, then layout and paint
+      keywords: [dom, cssom, parse, render tree, layout, paint]
+    - id: resources
+      text: loading extra resources such as scripts and caching
+      keywords: [javascript, script, images, cache, cdn, resources]
+
+- id: fe-012
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [JavaScript]
+  text: Explain the JavaScript event loop. In what order do synchronous code, promises and setTimeout callbacks run?
+  reference_answer: >-
+    JavaScript runs on a single thread with a call stack. Asynchronous work such as timers,
+    network requests and events is handled by the browser, and its callbacks are queued.
+    The event loop takes the next callback only when the call stack is empty. Promise
+    callbacks go into the microtask queue, which is emptied completely after the current
+    code finishes and before the next task, so they run before setTimeout callbacks, which
+    are tasks (macrotasks), even with a delay of zero. Long synchronous work blocks
+    everything, including rendering and user input.
+  rubric_points:
+    - id: single_thread
+      text: the single thread and the call stack
+      keywords: [single thread, single-thread, call stack, one thing at a time]
+    - id: queues
+      text: the task queue and the microtask queue
+      keywords: [task queue, callback queue, microtask, macrotask, queue]
+    - id: order
+      text: why promise callbacks run before setTimeout callbacks
+      keywords: [before, promise, settimeout, then, order, first]
+    - id: blocking
+      text: how long synchronous work blocks rendering and input
+      keywords: [block, freeze, long task, unresponsive, render, web worker]
+
+- id: fe-013
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [CSS]
+  text: What is the difference between Flexbox and CSS Grid, and when would you use each?
+  reference_answer: >-
+    Flexbox is a one-dimensional layout system: it arranges items in a row or a column and
+    is good at distributing space and aligning items whose sizes depend on their content,
+    such as a navigation bar or a row of buttons. Grid is two-dimensional: it defines rows
+    and columns together, so items line up in both directions, which suits page layouts,
+    card galleries and forms. Grid lets the container control placement, while Flexbox lets
+    the content drive the sizes. They are often combined, for example a Grid page layout
+    with Flexbox inside each component.
+  rubric_points:
+    - id: dimensions
+      text: one-dimensional versus two-dimensional layout
+      keywords: [one-dimensional, one dimension, two-dimensional, two dimension, rows and columns, row or column]
+    - id: flexbox_use
+      text: typical uses of Flexbox, such as aligning items in a bar
+      keywords: [navigation, nav, toolbar, align, distribut, button, content size]
+    - id: grid_use
+      text: typical uses of Grid, such as page layouts and galleries
+      keywords: [page layout, gallery, cards, template, grid-template, areas]
+    - id: combine
+      text: combining the two in practice
+      keywords: [combine, together, both, inside, nested]
+
+- id: fe-014
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge, problem_solving]
+  skills: [React, Unit Testing, End-to-End Testing]
+  text: How do you test React components, and what would you cover with unit tests versus end-to-end tests?
+  reference_answer: >-
+    Component tests, using tools like React Testing Library with Jest or Vitest, render a
+    component and interact with it the way a user would: finding elements by role or label,
+    clicking and typing, then checking what appears. They should test behaviour, not
+    implementation details such as internal state, and mock network calls. End-to-end
+    tests, with tools like Playwright or Cypress, run the real app in a browser and cover a
+    few critical journeys such as sign-up or checkout. Most tests should be fast component
+    and unit tests, with a small number of slower end-to-end tests on top.
+  rubric_points:
+    - id: tools
+      text: the tools you would use for each kind of test
+      keywords: [testing library, jest, vitest, playwright, cypress]
+    - id: behaviour
+      text: testing behaviour as a user sees it rather than implementation details
+      keywords: [behaviour, behavior, user, role, label, implementation detail, click]
+    - id: e2e
+      text: what end-to-end tests are for
+      keywords: [end-to-end, e2e, real browser, critical, journey, flow]
+    - id: balance
+      text: the balance between many fast tests and a few slow ones
+      keywords: [pyramid, fast, slow, most tests, few, balance, mock]
+
+- id: fe-015
+  type: technical
+  roles: [frontend_engineer]
+  competencies: [technical_knowledge]
+  skills: [TypeScript]
+  text: What does TypeScript add to a JavaScript codebase, and what are its limits?
+  reference_answer: >-
+    TypeScript adds static types that are checked at build time, so many mistakes, such as
+    a typo in a property name, a missing argument or a possibly undefined value, are caught
+    before the code runs. Types also act as documentation and make editor autocomplete and
+    refactoring much safer in a large codebase. Its limits are that the types are erased
+    when compiled, so data from outside, like API responses or user input, still needs
+    runtime validation. Types can also be bypassed with any or incorrect assertions, and
+    complex types add a learning curve.
+  rubric_points:
+    - id: static_types
+      text: static type checking that catches errors before runtime
+      keywords: [static, compile time, build time, catch, error, before runtime, type check]
+    - id: tooling
+      text: better tooling, refactoring and documentation
+      keywords: [autocomplete, refactor, documentation, editor, intellisense, readab]
+    - id: runtime
+      text: why runtime validation of external data is still needed
+      keywords: [runtime, erased, validation, api response, zod, external data]
+    - id: escape
+      text: how types can be bypassed, for example with any
+      keywords: [type any, any type, as any, assertion, bypass, escape hatch, unknown]
+
+- id: fe-016
+  type: technical
+  roles: [frontend_engineer]
+  seniority: [mid, senior, lead]
+  competencies: [technical_knowledge, system_design]
+  skills: [Next.js, Web Performance]
+  text: Compare client-side rendering, server-side rendering and static generation. How would you choose for a new product?
+  reference_answer: >-
+    With client-side rendering the server sends a mostly empty page and JavaScript builds
+    it in the browser; it suits highly interactive apps behind a login but has a slower
+    first view and weaker SEO. Server-side rendering builds the HTML on each request, so
+    the first view is fast and search engines see the content, at the cost of server work
+    per request. Static generation builds pages ahead of time and serves them from a CDN,
+    which is fastest and cheapest but only fits content that changes rarely, unless
+    combined with incremental regeneration. Frameworks like Next.js let you choose per page,
+    so marketing pages can be static while the dashboard renders on the client.
+  rubric_points:
+    - id: csr
+      text: how client-side rendering works and its trade-offs
+      keywords: [client-side, csr, browser, javascript, empty, interactive]
+    - id: ssr
+      text: how server-side rendering works and its cost
+      keywords: [server-side, ssr, each request, per request, server]
+    - id: ssg
+      text: static generation and when content suits it
+      keywords: [static, ssg, build time, cdn, incremental, isr]
+    - id: choose
+      text: choosing per page based on SEO, freshness and interactivity
+      keywords: [seo, per page, depends, freshness, first load, choose, hybrid]
+
+- id: fe-017
+  type: problem_solving
+  roles: [frontend_engineer]
+  seniority: [senior, lead]
+  competencies: [system_design, leadership]
+  skills: [Design Patterns, React]
+  text: Several teams contribute to one large frontend application and it is getting inconsistent and slow to change. How would you organise its architecture?
+  reference_answer: >-
+    Start by finding the real pain: inconsistent UI, tangled dependencies, slow builds or
+    teams blocking each other. Introduce a shared design system of tested, documented
+    components so the UI stays consistent. Split the code into clear modules or feature
+    areas with owners and public interfaces, enforced by lint rules, and consider a
+    monorepo with build caching; reach for micro-frontends only if teams truly need
+    independent deployments. Agree conventions for state, data fetching and testing, write
+    them down, and roll changes out gradually rather than in one big rewrite.
+  rubric_points:
+    - id: diagnose
+      text: diagnosing the actual problems first
+      keywords: [pain, problem, diagnos, understand, measure, bottleneck]
+    - id: design_system
+      text: a shared design system or component library
+      keywords: [design system, component library, shared component, storybook, consistent]
+    - id: boundaries
+      text: clear module boundaries and ownership
+      keywords: [module, boundar, ownership, owner, monorepo, micro-frontend, dependenc]
+    - id: gradual
+      text: shared conventions and a gradual migration
+      keywords: [convention, guideline, gradual, incremental, lint, document, no big rewrite]

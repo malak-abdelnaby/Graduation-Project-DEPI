@@ -1,0 +1,256 @@
+# Data science / ML engineering questions. Schema: app/questions/bank.py
+
+- id: ds-001
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Machine Learning, Model Evaluation]
+  text: What is overfitting, how do you detect it, and how do you reduce it?
+  reference_answer: >-
+    Overfitting means a model learns noise and quirks of the training data instead of the
+    general pattern, so it performs well on training data but poorly on new data. You
+    detect it by comparing training performance with validation or cross-validation
+    performance: a large gap is the warning sign. You reduce it with more or better data,
+    a simpler model or fewer features, regularisation such as L1/L2 or dropout, early
+    stopping, and limits like maximum tree depth.
+  rubric_points:
+    - id: definition
+      text: what overfitting means (memorising training data, poor generalisation)
+      keywords: [noise, memori, generali, training data, new data, unseen]
+    - id: detection
+      text: how to detect it with validation data
+      keywords: [validation, cross-validation, cross validation, test set, gap, held-out]
+    - id: remedies
+      text: ways to reduce it
+      keywords: [regulari, simpler, more data, dropout, early stopping, prun, max depth, l1, l2]
+
+- id: ds-002
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Model Evaluation, Statistics]
+  text: Explain precision and recall. When would you prefer one over the other?
+  reference_answer: >-
+    Precision is the share of predicted positives that are actually positive: of everything
+    flagged, how much was right. Recall is the share of actual positives the model found: of
+    everything that should have been flagged, how much was caught. There's usually a
+    trade-off controlled by the decision threshold. Prefer recall when missing a positive is
+    costly, as in disease screening or fraud detection. Prefer precision when false alarms
+    are costly, as in spam filtering that could hide important email. The F1-score
+    balances both.
+  rubric_points:
+    - id: precision
+      text: what precision measures
+      keywords: [predicted positive, false positive, of those flagged, correct positive, tp / (tp + fp)]
+    - id: recall
+      text: what recall measures
+      keywords: [actual positive, false negative, found, caught, sensitivity, tp / (tp + fn)]
+    - id: tradeoff
+      text: the trade-off and the role of the threshold
+      keywords: [trade-off, tradeoff, threshold, f1, balance]
+    - id: example
+      text: examples of when each one matters more
+      keywords: [fraud, disease, medical, spam, cancer, example, cost]
+
+- id: ds-003
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Machine Learning, Model Evaluation]
+  text: What is data leakage in machine learning? Give an example.
+  reference_answer: >-
+    Data leakage happens when information that won't be available at prediction time, or
+    information from the test set, influences training, so evaluation results look much
+    better than real-world performance. Examples: fitting a scaler or TF-IDF vectoriser on
+    the whole dataset before splitting, including a feature created after the outcome (such
+    as "refund issued" when predicting fraud), or letting the same customer appear in both
+    training and test sets. Prevent it by splitting first, fitting preprocessing only on
+    training data inside a pipeline, and splitting by time or group when appropriate.
+  rubric_points:
+    - id: definition
+      text: what leakage is and why it inflates results
+      keywords: [information, not available, future, test set, inflat, overly optimistic, too good]
+    - id: example
+      text: a concrete example
+      keywords: [scaler, before split, target, after the outcome, same customer, example]
+    - id: prevention
+      text: how to prevent it
+      keywords: [split first, pipeline, fit on train, training data only, group, time-based, time split]
+
+- id: ds-004
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Machine Learning, XGBoost]
+  text: Compare logistic regression with a random forest. When would you choose each?
+  reference_answer: >-
+    Logistic regression is a linear model for classification. It is fast, needs little
+    data, gives interpretable coefficients and well-behaved probabilities, but it only
+    captures non-linear relationships if you engineer features for them. A random forest
+    averages many decision trees trained on random samples of rows and features. It
+    captures non-linearities and interactions automatically, handles mixed feature types
+    with little preprocessing, and is robust, but it is larger, slower and harder to
+    interpret. Start with logistic regression as a baseline, and choose the forest when it
+    clearly performs better on validation data.
+  rubric_points:
+    - id: logistic
+      text: strengths and limits of logistic regression
+      keywords: [linear, interpretab, coefficient, simple, baseline, probabilit]
+    - id: forest
+      text: how a random forest works and its strengths
+      keywords: [trees, ensemble, bagging, non-linear, nonlinear, interaction, averag]
+    - id: choice
+      text: how to choose between them
+      keywords: [baseline, validation, interpretability, choose, depends, trade-off, tradeoff]
+
+- id: ds-005
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [Model Evaluation]
+  text: What is cross-validation and why is it useful?
+  reference_answer: >-
+    Cross-validation splits the training data into k folds, trains the model k times, each
+    time holding out a different fold for validation, and averages the scores. It uses the
+    data more efficiently than a single validation split and shows how much performance
+    varies, which makes model selection and hyperparameter tuning more reliable. The final
+    test set stays untouched until the end. Variants include stratified k-fold for
+    imbalanced classes, group k-fold when related rows must stay together, and time-series
+    splits for temporal data.
+  rubric_points:
+    - id: procedure
+      text: how k-fold cross-validation works
+      keywords: [fold, k-fold, k fold, rotate, hold out, each fold]
+    - id: benefit
+      text: why it's more reliable than one split
+      keywords: [reliable, variance, average, estimate, efficient, model selection, tuning]
+    - id: variants
+      text: variants or keeping the test set separate
+      keywords: [stratified, group, time series, test set, untouched]
+
+- id: ds-006
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge, problem_solving]
+  skills: [Machine Learning]
+  text: How do you handle a heavily imbalanced classification dataset, for example 1% positives?
+  reference_answer: >-
+    First, don't use accuracy: predicting "negative" always gives 99%. Use precision,
+    recall, F1, PR-AUC and a confusion matrix, and pick a decision threshold based on the
+    costs of each error. Use stratified splits so every fold has positives. Techniques
+    include class weights in the model, resampling the training data only (undersampling
+    the majority or oversampling the minority, such as SMOTE), and collecting more positive
+    examples if possible.
+  rubric_points:
+    - id: metrics
+      text: why accuracy misleads and which metrics to use instead
+      keywords: [accuracy, misleading, precision, recall, f1, pr-auc, auc, confusion matrix]
+    - id: techniques
+      text: techniques such as class weights or resampling
+      keywords: [class weight, oversampl, undersampl, smote, resampl]
+    - id: process
+      text: stratified splitting and choosing a threshold
+      keywords: [stratif, threshold, training data only, cost]
+
+- id: ds-007
+  type: technical
+  roles: [data_scientist]
+  seniority: [mid, senior, lead]
+  competencies: [system_design, technical_knowledge]
+  skills: [MLOps]
+  text: Once a model is deployed, what can go wrong, and how would you monitor it?
+  reference_answer: >-
+    Input data can drift away from the training distribution, and the relationship between
+    features and the target can change (concept drift), so accuracy silently degrades.
+    Pipelines can break and send missing or malformed features, and training and serving
+    features can be computed differently (training-serving skew). Monitor input feature
+    distributions, prediction distributions, data quality and latency, and compare
+    predictions with true outcomes when labels arrive. Set alerts, keep model versions
+    so you can roll back, and plan regular retraining and evaluation.
+  rubric_points:
+    - id: drift
+      text: data drift and concept drift
+      keywords: [drift, distribution shift, concept, changes over time]
+    - id: pipeline
+      text: pipeline failures and training-serving skew
+      keywords: [pipeline, skew, missing feature, data quality, schema]
+    - id: monitoring
+      text: what to monitor and how to respond
+      keywords: [monitor, alert, dashboard, retrain, roll back, rollback, version, ground truth]
+
+- id: ds-008
+  type: technical
+  roles: [data_scientist]
+  competencies: [technical_knowledge]
+  skills: [NLP, Feature Engineering]
+  text: How would you turn raw text into features for a machine-learning model?
+  reference_answer: >-
+    Start by cleaning and tokenising the text, for example lower-casing and splitting into
+    words or subwords. Classic approaches build sparse vectors: bag-of-words counts, or
+    TF-IDF, which weights words that are frequent in one document but rare overall, often
+    with n-grams. Modern approaches use dense embeddings from pre-trained models such as
+    sentence transformers, which capture meaning, so similar sentences get similar vectors
+    even with different words. Fit vectorisers on training data only, and choose based on
+    data size, accuracy needs and compute.
+  rubric_points:
+    - id: preprocessing
+      text: cleaning and tokenisation
+      keywords: [token, lower, clean, stop word, stem, lemmati, normali]
+    - id: sparse
+      text: bag-of-words or TF-IDF
+      keywords: [bag of words, bag-of-words, tf-idf, tfidf, count, n-gram]
+    - id: dense
+      text: embeddings that capture meaning
+      keywords: [embedding, word2vec, bert, transformer, sentence, semantic, dense]
+
+- id: ds-009
+  type: problem_solving
+  roles: [data_scientist]
+  competencies: [problem_solving, stakeholder_management, product_thinking]
+  skills: [Machine Learning]
+  text: A product team wants to "use AI to reduce customer churn". How would you turn that into a concrete project?
+  reference_answer: >-
+    Clarify the business goal and the decision the model will support, for example which
+    customers get a retention offer. Define churn precisely and the prediction window, check
+    what historical data and labels exist, and agree on a success metric tied to business
+    value, not just model accuracy. Start with a simple baseline and analysis of churn
+    drivers, then a model such as logistic regression or gradient boosting, validated on
+    later time periods. Plan how predictions are used, and measure real impact with an
+    experiment that compares targeted customers with a control group.
+  rubric_points:
+    - id: framing
+      text: clarifying the goal and the decision the model supports
+      keywords: [goal, decision, clarify, business, action, intervention]
+    - id: definition
+      text: defining churn, the labels and the prediction window
+      keywords: [define, definition, label, window, historical data]
+    - id: modelling
+      text: starting with a baseline and validating properly
+      keywords: [baseline, simple, logistic, model, validat, time-based, features]
+    - id: impact
+      text: measuring real-world impact
+      keywords: [experiment, a/b, control group, impact, measure, roi, uplift]
+
+- id: ds-010
+  type: technical
+  roles: [data_scientist, data_analyst]
+  competencies: [technical_knowledge]
+  skills: [Statistics]
+  text: What is a p-value, and what does it not tell you?
+  reference_answer: >-
+    A p-value is the probability of seeing results at least as extreme as the observed ones
+    if the null hypothesis were true. A small p-value, below a threshold chosen in advance
+    such as 0.05, suggests the data are unlikely under the null. It does not give the
+    probability that the hypothesis is true, it does not measure how large or important
+    the effect is, and it is easily misused through multiple comparisons or stopping
+    early. Report effect sizes with confidence intervals alongside it.
+  rubric_points:
+    - id: definition
+      text: the correct definition relative to the null hypothesis
+      keywords: [null hypothesis, at least as extreme, probability of observing, assuming]
+    - id: threshold
+      text: the significance threshold
+      keywords: ["0.05", threshold, alpha, significance level]
+    - id: limits
+      text: what it doesn't tell you
+      keywords: [not the probability, effect size, practical, multiple comparison, p-hacking, confidence interval]
