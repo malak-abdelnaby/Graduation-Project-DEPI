@@ -1,4 +1,4 @@
-# Contributing to Intervo
+# Contributing to Intervo.
 
 How to make a change to Intervo that works, is tested, and keeps the docs honest. Every command here was run on this repository in Phase 8 (2026-10-16).
 
