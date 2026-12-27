@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/brand/intervo-logo.png" alt="Intervo logo" width="260">
+  <img src="IMG-20261227-WA0176.jpg" alt="Intervo logo" width="260">
 </p>
 
 # Intervo
